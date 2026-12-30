@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UET.MAT1052 — Active Recall Quiz (210 Câu | Tuần 1–7)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181c26;
+    --surface2: #212736;
+    --border: #2c3347;
+    --text: #e6eaf2;
+    --muted: #93a0b8;
+    --accent: #60a5fa;
+    --accent-bg: rgba(96, 165, 250, 0.14);
+    --green: #34d399;
+    --green-bg: rgba(52, 211, 153, 0.14);
+    --red: #f87171;
+    --red-bg: rgba(248, 113, 113, 0.14);
+    --amber: #fbbf24;
+    --amber-bg: rgba(251, 191, 36, 0.14);
+    --code-bg: #111520;
+    --shadow: 0 8px 28px rgba(0,0,0,0.35);
+  }
+  [data-theme="light"] {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface2: #eef2f9;
+    --border: #d8e0ef;
+    --text: #1a2234;
+    --muted: #5a6782;
+    --accent: #2563eb;
+    --accent-bg: rgba(37, 99, 235, 0.1);
+    --green: #059669;
+    --green-bg: rgba(5, 150, 105, 0.1);
+    --red: #dc2626;
+    --red-bg: rgba(220, 38, 38, 0.1);
+    --amber: #d97706;
+    --amber-bg: rgba(217, 119, 6, 0.12);
+    --code-bg: #edf1f8;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+  }
+  .app { max-width: 980px; margin: 0 auto; padding: 18px 16px 60px; }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+  }
+  .brand h1 { margin: 0; font-size: 1.35rem; letter-spacing: -0.01em; }
+  .brand p { margin: 3px 0 0; font-size: 0.86rem; color: var(--muted); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button, select {
+    font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); padding: 7px 12px; font-size: 0.85rem;
+    transition: all 0.15s ease;
+  }
+  button:hover, select:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  button.primary:hover { filter: brightness(1.08); }
+  button.danger { color: var(--red); border-color: rgba(248,113,113,0.4); }
+  button.danger-fill { background: var(--red); color: #fff; border-color: var(--red); font-weight: 600; }
+  button.ghost { background: transparent; }
+
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 10px; margin-bottom: 20px;
+  }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .stat-card .label { font-size: 0.78rem; color: var(--muted); }
+  .stat-card .val { font-size: 1.35rem; font-weight: 700; margin-top: 2px; }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .panel h2 { margin: 0 0 12px; font-size: 1.05rem; }
+  .config-row {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px;
+  }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; border: 1px solid var(--border);
+    background: var(--surface2); color: var(--text); cursor: pointer; user-select: none;
+  }
+  .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+
+  .weeks-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px;
+  }
+  .week-card {
+    background: var(--surface2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+  .week-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .week-title { font-weight: 700; font-size: 0.94rem; }
+  .week-sub { font-size: 0.8rem; color: var(--muted); display: flex; justify-content: space-between; }
+  .progress-bar { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--green); transition: width 0.25s ease; }
+  .week-actions { display: flex; gap: 6px; }
+  .week-actions button { flex: 1; padding: 6px 8px; font-size: 0.8rem; }
+
+  .quiz-header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; margin-bottom: 14px;
+  }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .badge {
+    font-size: 0.75rem; padding: 3px 9px; border-radius: 999px; font-weight: 600;
+    background: var(--accent-bg); color: var(--accent);
+  }
+  .badge.cat { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
+  .badge.trap { background: var(--amber-bg); color: var(--amber); }
+
+  .q-text { font-size: 1.08rem; font-weight: 600; margin: 10px 0 16px; }
+  code {
+    font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.88em;
+    background: var(--code-bg); padding: 2px 6px; border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .options { display: grid; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 12px; text-align: left;
+    padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+    background: var(--surface2); color: var(--text); width: 100%;
+    transition: all 0.14s ease;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-bg); }
+  .opt:disabled { cursor: default; }
+  .opt .key {
+    flex: 0 0 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+    font-weight: 700; font-size: 0.82rem; background: var(--surface); border: 1px solid var(--border);
+  }
+  .opt.selected { border-color: var(--accent); background: var(--accent-bg); }
+  .opt.correct { border-color: var(--green); background: var(--green-bg); }
+  .opt.correct .key { background: var(--green); color: #052e16; border-color: var(--green); }
+  .opt.wrong { border-color: var(--red); background: var(--red-bg); }
+  .opt.wrong .key { background: var(--red); color: #450a0a; border-color: var(--red); }
+
+  .feedback {
+    margin-top: 16px; padding: 14px 16px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--surface2);
+  }
+  .feedback.ok { border-left: 4px solid var(--green); }
+  .feedback.no { border-left: 4px solid var(--red); }
+  .feedback-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 700; }
+
+  .nav-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border);
+  }
+  .summary-list { display: grid; gap: 10px; margin-top: 14px; }
+  .summary-item {
+    padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--surface2); font-size: 0.9rem;
+  }
+  .summary-item.ok { border-left: 4px solid var(--green); }
+  .summary-item.no { border-left: 4px solid var(--red); }
+  .hidden { display: none !important; }
+  .hint-bar { font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 10px; }
+
+  /* Toast & Modal (thay cho alert/confirm) */
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; z-index: 100;
+    background: var(--surface); color: var(--text); border: 1px solid var(--accent);
+    padding: 11px 16px; border-radius: 12px; box-shadow: var(--shadow);
+    font-size: 0.88rem; max-width: 340px; animation: fadeUp 0.2s ease;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 110;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    max-width: 380px; width: 100%; padding: 20px; box-shadow: var(--shadow);
+  }
+  .modal-box h3 { margin: 0 0 8px; font-size: 1rem; }
+  .modal-box p { margin: 0 0 16px; font-size: 0.88rem; color: var(--muted); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+  @media (max-width: 600px) {
+    .brand h1 { font-size: 1.15rem; }
+    .q-text { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <h1>UET.MAT1052 — Active Recall Quiz</h1>
+      <p>210 câu hỏi (30 câu/tuần × 7 tuần) • Mặc định bốc ngẫu nhiên 10 câu mỗi lượt ôn</p>
+    </div>
+    <div class="toolbar">
+      <button id="btnExport" title="Tải file JSON lưu tiến độ">💾 Sao lưu</button>
+      <button id="btnImport" title="Khôi phục tiến độ từ file JSON">📂 Khôi phục</button>
+      <input type="file" id="fileImport" accept=".json" class="hidden" />
+      <button id="btnTheme" title="Đổi giao diện Sáng / Tối">🌓 Giao diện</button>
+      <button id="btnReset" class="danger" title="Xóa lịch sử làm bài">🗑️ Reset</button>
+    </div>
+  </header>
+
+  <!-- DASHBOARD -->
+  <section id="viewHome">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">Tổng ngân hàng câu hỏi</div>
+        <div class="val" id="statTotal">210</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Đã chinh phục đúng</div>
+        <div class="val" style="color:var(--green)" id="statMastered">0 / 210</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Câu đang nằm sổ sai</div>
+        <div class="val" style="color:var(--red)" id="statWrong">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Tỷ lệ chính xác chung</div>
+        <div class="val" id="statAcc">—</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>⚙️ Thiết lập lượt ôn tập</h2>
+      <div class="config-row">
+        <span style="font-size:0.85rem;color:var(--muted)">Chế độ:</span>
+        <div class="pill-group" id="modePills">
+          <span class="pill active" data-mode="study">Học Active Recall (hiện giải thích ngay)</span>
+          <span class="pill" data-mode="exam">Thi thử (chấm điểm cuối bài)</span>
+        </div>
+      </div>
+      <div class="config-row">
+        <span style="font-size:0.85rem;color:var(--muted)">Số câu bốc ngẫu nhiên:</span>
+        <div class="pill-group" id="countPills">
+          <span class="pill active" data-count="10">10 câu ngẫu nhiên</span>
+          <span class="pill" data-count="20">20 câu</span>
+          <span class="pill" data-count="30">Đủ 30 câu</span>
+        </div>
+      </div>
+      <div class="config-row">
+        <span style="font-size:0.85rem;color:var(--muted)">Lọc dạng câu:</span>
+        <div class="pill-group" id="catPills">
+          <span class="pill active" data-cat="ALL">Tất cả</span>
+          <span class="pill" data-cat="Lý thuyết">Lý thuyết</span>
+          <span class="pill" data-cat="Tính tay">Tính tay</span>
+          <span class="pill" data-cat="Phản biện">Phản biện</span>
+          <span class="pill" data-cat="Python">Python</span>
+        </div>
+      </div>
+      <div class="config-row" style="margin-bottom:0; padding-top:6px;">
+        <button class="primary" id="btnStartMix">🎲 Ôn tổng hợp (Random 10 câu mọi tuần)</button>
+        <button id="btnStartWrong" class="danger">🔥 Luyện lại câu làm sai (<span id="wrongBtnCount">0</span>)</button>
+        <button id="btnStartTraps">⚠️ Luyện chuyên sâu câu bẫy hay sai</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>📚 Ôn tập theo từng tuần (30 câu/tuần)</h2>
+      <div class="weeks-grid" id="weeksGrid"></div>
+    </div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="viewQuiz" class="hidden">
+    <div class="panel">
+      <div class="quiz-header">
+        <div class="badges">
+          <button id="btnBackHome" class="ghost" style="padding:4px 10px;">← Trang chủ</button>
+          <span class="badge" id="qProgress">Câu 1 / 10</span>
+          <span class="badge cat" id="qWeekBadge">Tuần 1</span>
+          <span class="badge cat" id="qCatBadge">Lý thuyết</span>
+        </div>
+        <div style="font-size:0.85rem;color:var(--muted)" id="qModeLabel">Active Recall</div>
+      </div>
+      <div class="progress-bar" style="margin-bottom:16px;">
+        <div class="progress-fill" id="quizBar" style="width:0%; background:var(--accent)"></div>
+      </div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="qOptions"></div>
+      <div class="feedback hidden" id="qFeedback">
+        <div class="feedback-head">
+          <span id="fbStatus"></span>
+          <span class="badge trap hidden" id="fbTrap">⚠️ Trọng tâm hay sai</span>
+        </div>
+        <div id="fbExp" style="font-size:0.92rem;"></div>
+      </div>
+      <div class="nav-row">
+        <button id="btnPrev">← Câu trước</button>
+        <div style="font-size:0.82rem;color:var(--muted)" id="qLiveScore"></div>
+        <button id="btnNext" class="primary">Câu tiếp theo →</button>
+      </div>
+      <div class="hint-bar">Phím tắt: 1–4 để chọn đáp án • Enter / → để sang câu tiếp</div>
+    </div>
+  </section>
+
+  <!-- RESULT VIEW -->
+  <section id="viewResult" class="hidden">
+    <div class="panel">
+      <div class="quiz-header">
+        <h2 style="margin:0" id="resTitle">Kết quả lượt ôn tập</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnRetrySame" class="primary">🔄 Bốc 10 câu mới</button>
+          <button id="btnResHome">← Về trang chủ</button>
+        </div>
+      </div>
+      <div class="stats-grid" style="margin-bottom:12px;">
+        <div class="stat-card"><div class="label">Số câu đúng</div><div class="val" style="color:var(--green)" id="resRight">0</div></div>
+        <div class="stat-card"><div class="label">Số câu sai</div><div class="val" style="color:var(--red)" id="resWrong">0</div></div>
+        <div class="stat-card"><div class="label">Điểm số</div><div class="val" id="resPct">0%</div></div>
+      </div>
+      <div class="summary-list" id="resList"></div>
+    </div>
+  </section>
+</div>
+
+<!-- Custom Toast & Confirm Modal -->
+<div id="toastEl" class="toast hidden"></div>
+<div id="confirmModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <h3>Xóa toàn bộ tiến độ?</h3>
+    <p>Mọi câu đã chinh phục và danh sách câu làm sai trong trình duyệt sẽ bị xóa sạch.</p>
+    <div class="modal-actions">
+      <button id="btnModalCancel">Hủy</button>
+      <button id="btnModalOk" class="danger-fill">Đồng ý xóa</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"id": 1, "week": 1, "cat": "Lý thuyết", "q": "Trong một nghiên cứu đo huyết áp của 50 bệnh nhân vào sáng và tối, nếu mỗi hàng lưu một lần đo thì đơn vị quan sát là gì?", "opts": ["Toàn bộ 50 bệnh nhân", "Một bệnh nhân tham gia", "Một buổi đo sáng hoặc tối", "Một lần đo huyết áp"], "ans": 3, "exp": "Mỗi hàng tương ứng một lần đo cụ thể, nên đơn vị quan sát là một lần đo huyết áp (tổng 100 hàng).", "trap": false}, {"id": 2, "week": 1, "cat": "Lý thuyết", "q": "Biến 'mã sinh viên' lưu dưới dạng số nguyên 25020123 thuộc kiểu biến thống kê nào?", "opts": ["Số rời rạc", "Phân loại thứ bậc", "Phân loại danh nghĩa", "Số liên tục"], "ans": 2, "exp": "Mã sinh viên chỉ dùng để định danh duy nhất, phép cộng hay trung bình không có ý nghĩa, nên là biến phân loại danh nghĩa.", "trap": true}, {"id": 3, "week": 1, "cat": "Lý thuyết", "q": "Biến 'xếp loại học lực' gồm các mức Yếu, Trung bình, Khá, Giỏi thuộc loại biến nào?", "opts": ["Số liên tục", "Phân loại danh nghĩa", "Số rời rạc", "Phân loại thứ bậc"], "ans": 3, "exp": "Các mức có thứ tự tăng dần rõ ràng nhưng khoảng cách giữa các mức không đo bằng đơn vị số học chuẩn.", "trap": false}, {"id": 4, "week": 1, "cat": "Lý thuyết", "q": "Biến 'số lượt truy cập trang web trong một giờ' thuộc kiểu biến thống kê nào?", "opts": ["Phân loại danh nghĩa", "Số rời rạc", "Số liên tục", "Phân loại thứ bậc"], "ans": 1, "exp": "Số lượt truy cập nhận các giá trị nguyên không âm đếm được (0, 1, 2, ...), là biến số rời rạc.", "trap": false}, {"id": 5, "week": 1, "cat": "Lý thuyết", "q": "Biến 'thời gian phản hồi của máy chủ tính bằng mili giây' thuộc kiểu biến thống kê nào?", "opts": ["Số liên tục", "Số rời rạc", "Phân loại danh nghĩa", "Phân loại thứ bậc"], "ans": 0, "exp": "Thời gian đo trên thang liên tục và có thể nhận mọi giá trị thực dương trong một khoảng.", "trap": false}, {"id": 6, "week": 1, "cat": "Phản biện", "q": "Phát biểu: 'Trong nhóm 200 sinh viên khảo sát, nhóm tự học trên 15 giờ có GPA trung bình 3,2' thuộc loại khẳng định nào?", "opts": ["Khẳng định mô tả", "Khẳng định nhân quả", "Khẳng định khái quát hóa", "Khẳng định dự đoán"], "ans": 0, "exp": "Phát biểu chỉ tóm tắt đặc trưng của chính nhóm 200 sinh viên đã quan sát, không suy rộng hay kết luận tác động.", "trap": false}, {"id": 7, "week": 1, "cat": "Phản biện", "q": "Phát biểu: 'Tăng thêm 5 giờ tự học mỗi tuần sẽ làm GPA của sinh viên tăng 0,3 điểm' thuộc loại khẳng định nào?", "opts": ["Khẳng định mô tả", "Khẳng định liên hệ", "Khẳng định khái quát hóa", "Khẳng định nhân quả"], "ans": 3, "exp": "Cụm từ 'làm tăng' khẳng định tác động trực tiếp khi can thiệp vào giờ tự học, là khẳng định nhân quả.", "trap": true}, {"id": 8, "week": 1, "cat": "Phản biện", "q": "Phát biểu: 'Với sinh viên mới học 12 giờ mỗi tuần, dự kiến GPA kỳ này khoảng 3,0' thuộc loại khẳng định nào?", "opts": ["Khẳng định mô tả", "Khẳng định khái quát hóa", "Khẳng định nhân quả", "Khẳng định dự đoán"], "ans": 3, "exp": "Mục tiêu là ước tính giá trị kết quả cho một cá thể mới dựa trên biến đầu vào, thuộc khẳng định dự đoán.", "trap": false}, {"id": 9, "week": 1, "cat": "Phản biện", "q": "Vì sao bảng khảo sát tự nguyện của 240 sinh viên chưa đủ cơ sở để suy rộng GPA ra toàn trường?", "opts": ["Vì GPA không phải biến liên tục", "Vì chưa tính độ lệch chuẩn", "Vì cỡ mẫu 240 quá nhỏ", "Vì mẫu tự nguyện dễ bị lệch chọn"], "ans": 3, "exp": "Người tự nguyện tham gia có thể khác biệt hệ thống với người không trả lời (sai lệch tự chọn), không đại diện toàn trường.", "trap": true}, {"id": 10, "week": 1, "cat": "Tính tay", "q": "Đo 40 người ở 3 mức nhiệt độ: mức 20°C và 24°C đủ 5 lượt/người, mức 28°C chỉ có 4 lượt/người. Bảng mỗi hàng một lượt đo có bao nhiêu hàng?", "opts": ["160 hàng", "120 hàng", "560 hàng", "600 hàng"], "ans": 2, "exp": "Mỗi người có 5 + 5 + 4 = 14 lượt đo thực tế. Với 40 người, tổng số hàng là 40 × 14 = 560 hàng.", "trap": false}, {"id": 11, "week": 1, "cat": "Tính tay", "q": "Trong thí nghiệm 40 người ở 3 mức nhiệt độ trên, nếu tóm tắt mỗi hàng cho một cặp (người, mức nhiệt) thì bảng có bao nhiêu hàng?", "opts": ["600 hàng", "40 hàng", "120 hàng", "560 hàng"], "ans": 2, "exp": "Có 40 người và mỗi người đều có dữ liệu ở cả 3 mức nhiệt độ nên số hàng là 40 × 3 = 120 hàng.", "trap": false}, {"id": 12, "week": 1, "cat": "Phản biện", "q": "Khi mỗi người có 5 lượt ở 20°C, 5 lượt ở 24°C và 4 lượt ở 28°C, vì sao trung bình gộp 14 lượt khác trung bình 3 mức nhiệt?", "opts": ["Vì thời gian đo bị làm tròn", "Vì 3 mức có số lượt khác nhau", "Vì nhiệt độ lưu bằng số", "Vì cỡ mẫu chưa đủ lớn"], "ans": 1, "exp": "Trung bình gộp gán trọng số 5/14, 5/14, 4/14 cho ba mức nhiệt, khác với trọng số bằng nhau 1/3 mỗi mức.", "trap": true}, {"id": 13, "week": 1, "cat": "Phản biện", "q": "Trong bảng dữ liệu người dùng ứng dụng, người dùng 103 có số phiên bằng 0 và độ trễ để trống (NaN). Hai giá trị này khác nhau thế nào?", "opts": ["0 là giá trị đo được, còn NaN là không xác định", "0 nghĩa là chưa đăng ký tài khoản", "NaN luôn được thay bằng 0", "Cả hai đều là lỗi nhập liệu"], "ans": 0, "exp": "Số phiên = 0 là thông tin thật (không dùng ứng dụng), còn độ trễ bị trống vì không có phiên nào để đo độ trễ.", "trap": true}, {"id": 14, "week": 1, "cat": "Phản biện", "q": "Nếu xóa bỏ mọi hàng có giá trị độ trễ bị thiếu (NaN) trước khi phân tích gói Pro, hậu quả nào dễ xảy ra nhất?", "opts": ["Bỏ sót nhóm người dùng Pro không hoạt động", "Làm thay đổi kiểu dữ liệu cột gói", "Không tính được số phiên trung bình", "Tăng sai số làm tròn của độ trễ"], "ans": 0, "exp": "Những người dùng Pro có 0 phiên sẽ bị loại sạch, làm phóng đại mức độ hoạt động và tỷ lệ gia hạn của nhóm Pro.", "trap": true}, {"id": 15, "week": 1, "cat": "Tính tay", "q": "Nhóm A có 80 người (GPA 2,7), nhóm B có 100 người (GPA 3,0), nhóm C có 60 người (GPA 3,2). GPA trung bình toàn bộ 240 người là?", "opts": ["2,90", "2,95", "2,97", "3,00"], "ans": 1, "exp": "Tổng điểm = 80×2,7 + 100×3,0 + 60×3,2 = 216 + 300 + 192 = 708. Chia cho 240 được 708/240 = 2,95.", "trap": false}, {"id": 16, "week": 1, "cat": "Phản biện", "q": "Nếu lấy trung bình cộng trực tiếp (2,7 + 3,0 + 3,2)/3 = 2,97 cho 3 nhóm trên thì mắc lỗi thống kê gì?", "opts": ["Bỏ qua trọng số cỡ nhóm khác nhau", "Chưa loại bỏ giá trị ngoại lai", "Nhầm biến rời rạc với liên tục", "Sử dụng sai đơn vị đo GPA"], "ans": 0, "exp": "Ba nhóm có sĩ số khác nhau (80, 100, 60), lấy trung bình không trọng số sẽ đánh đồng đóng góp của nhóm nhỏ với nhóm lớn.", "trap": true}, {"id": 17, "week": 1, "cat": "Python", "q": "Cho DataFrame `df` gồm 560 lượt đo và 5 cột. Kết quả trả về của thuộc tính `df.shape` là gì?", "opts": ["560", "(5, 560)", "2800", "(560, 5)"], "ans": 3, "exp": "Thuộc tính `df.shape` luôn trả về bộ hai số nguyên `(số hàng, số cột)`, tức `(560, 5)`.", "trap": false}, {"id": 18, "week": 1, "cat": "Python", "q": "Lệnh `df.dtypes` trong pandas cho biết thông tin nào sau đây?", "opts": ["Kiểu lưu trữ máy tính của từng cột", "Vai trò thống kê của từng biến", "Số giá trị bị thiếu ở mỗi cột", "Số giá trị phân biệt ở mỗi cột"], "ans": 0, "exp": "`df.dtypes` chỉ báo kiểu lưu trữ (int64, float64, object...); vai trò thống kê phải suy từ ngữ cảnh biến.", "trap": true}, {"id": 19, "week": 1, "cat": "Python", "q": "Với `df` là bảng tóm tắt gồm 3 hàng tương ứng 3 nhóm giờ tự học, lệnh `df.head()` giúp ta làm gì?", "opts": ["Xem các hàng tóm tắt đầu tiên của bảng", "Kiểm tra mẫu có chọn ngẫu nhiên không", "Xem điểm GPA của từng sinh viên", "Phát hiện các biến nhiễu chưa đo"], "ans": 0, "exp": "`df.head()` chỉ hiển thị vài hàng đầu của bảng hiện có, không cho biết quy trình lấy mẫu hay dữ liệu cá nhân ẩn sau bảng tóm tắt.", "trap": false}, {"id": 20, "week": 1, "cat": "Lý thuyết", "q": "Trong một khung dữ liệu chuẩn (tidy data), quy ước tổ chức hàng và cột là gì?", "opts": ["Mỗi ô chứa nhiều giá trị gộp lại", "Mỗi bảng chỉ chứa tối đa hai cột", "Mỗi hàng là biến, mỗi cột là quan sát", "Mỗi hàng là quan sát, mỗi cột là biến"], "ans": 3, "exp": "Cấu trúc chuẩn quy định mỗi hàng đại diện cho một đơn vị quan sát và mỗi cột đại diện cho một biến đo lường.", "trap": false}, {"id": 21, "week": 1, "cat": "Lý thuyết", "q": "Nếu đổi mã người dùng 101, 102, 103, 104 sang A, B, C, D thì kết quả thống kê nào sau đây thay đổi?", "opts": ["Số phiên trung bình của mẫu", "Số lượng người dùng gói Pro", "Không tính được trung bình cột mã", "Tỷ lệ người dùng gia hạn"], "ans": 2, "exp": "Các thống kê hợp lệ không đổi; chỉ có phép tính vô nghĩa là trung bình số học của cột mã không còn chạy được.", "trap": false}, {"id": 22, "week": 1, "cat": "Lý thuyết", "q": "Một khảo sát chọn ngẫu nhiên 300 hộ từ danh sách toàn bộ hộ dân của một quận. Yếu tố này hỗ trợ trực tiếp cho loại khẳng định nào?", "opts": ["Khẳng định không có sai số", "Khẳng định khái quát hóa", "Khẳng định về từng cá thể", "Khẳng định nhân quả"], "ans": 1, "exp": "Chọn mẫu ngẫu nhiên đại diện là điều kiện cốt lõi để khái quát hóa (suy rộng) từ mẫu ra tổng thể.", "trap": false}, {"id": 23, "week": 1, "cat": "Lý thuyết", "q": "Để đưa ra khẳng định nhân quả thuyết phục giữa phương pháp học và điểm số, thiết kế nào cần thiết nhất?", "opts": ["Khảo sát tự nguyện cỡ mẫu lớn", "Gán ngẫu nhiên phương pháp học", "Tăng số cột thông tin thu thập", "Loại bỏ các sinh viên điểm thấp"], "ans": 1, "exp": "Gán can thiệp ngẫu nhiên giúp cân bằng các biến nhiễu (kể cả biến chưa đo), tạo cơ sở cho suy luận nhân quả.", "trap": false}, {"id": 24, "week": 1, "cat": "Lý thuyết", "q": "Trong bảng ghi 40 người đo ở 3 mức nhiệt độ (mỗi mức nhiều lượt), tổ hợp cột nào nhận diện duy nhất một lượt đo?", "opts": ["(Mã người, Nhiệt độ)", "(Mã người, Thứ tự lượt)", "(Mã người, Nhiệt độ, Số thứ tự lượt)", "(Nhiệt độ, Thời gian phản xạ)"], "ans": 2, "exp": "Cần đủ bộ ba (Mã người, Mức nhiệt độ, Số thứ tự lượt trong mức đó) mới định danh duy nhất mỗi hàng.", "trap": false}, {"id": 25, "week": 1, "cat": "Tính tay", "q": "Bảng 4 người dùng Pro/Free: 101(free,3,có), 102(pro,8,có), 103(pro,0,không,NaN), 104(free,1,không). Số phiên trung bình của nhóm Pro trước và sau khi xóa hàng NaN là?", "opts": ["4 và 8", "4 và 4", "8 và 4", "3 và 4"], "ans": 0, "exp": "Trước khi xóa: (8 + 0)/2 = 4 phiên. Sau khi xóa hàng 103 (có NaN): chỉ còn 102 nên trung bình nhảy vọt lên 8 phiên.", "trap": false}, {"id": 26, "week": 1, "cat": "Phản biện", "q": "Phát biểu: 'Những người uống nhiều cà phê hơn có xu hướng ngủ ít hơn trong tập dữ liệu khảo sát' là khẳng định gì?", "opts": ["Khẳng định nhân quả", "Khẳng định liên hệ", "Khẳng định dự đoán", "Khẳng định thực nghiệm"], "ans": 1, "exp": "Nó mô tả mối tương quan/liên hệ quan sát được giữa hai biến mà không khẳng định cà phê là nguyên nhân gây mất ngủ.", "trap": false}, {"id": 27, "week": 1, "cat": "Lý thuyết", "q": "Biến 'số sao đánh giá ứng dụng' nhận các giá trị 1, 2, 3, 4, 5 sao thường được xếp vào loại biến nào theo ý nghĩa thống kê?", "opts": ["Phân loại thứ bậc", "Phân loại danh nghĩa", "Biến định danh", "Số liên tục"], "ans": 0, "exp": "Số sao biểu thị mức độ hài lòng có thứ tự, khoảng cách tâm lý giữa 1–2 sao và 4–5 sao không nhất thiết bằng nhau.", "trap": false}, {"id": 28, "week": 1, "cat": "Python", "q": "Để loại bỏ mọi hàng có ít nhất một giá trị thiếu (NaN) trong pandas DataFrame `df`, lệnh nào thường được dùng?", "opts": ["df.dropna()", "df.isna()", "df.fillna(0)", "df.drop_duplicates()"], "ans": 0, "exp": "`df.dropna()` trả về bảng mới đã loại bỏ các hàng chứa giá trị thiếu `NaN`.", "trap": false}, {"id": 29, "week": 1, "cat": "Phản biện", "q": "Một bài báo viết: 'Sinh viên ngồi bàn đầu có điểm trung bình cao hơn, chứng tỏ ngồi bàn đầu giúp học giỏi hơn'. Lỗi lập luận là gì?", "opts": ["Nhầm liên hệ quan sát thành nhân quả", "Dùng sai đơn vị đo điểm số", "Ngoại suy ngoài miền dữ liệu", "Cỡ mẫu chưa đủ 1000 người"], "ans": 0, "exp": "Có thể tồn tại biến nhiễu như động cơ học tập: sinh viên chăm học vốn thích ngồi bàn đầu và cũng tự đạt điểm cao hơn.", "trap": true}, {"id": 30, "week": 1, "cat": "Lý thuyết", "q": "Phân biệt giữa 'tổng thể' (population) và 'mẫu' (sample) trong thống kê là gì?", "opts": ["Mẫu là dữ liệu lý thuyết, tổng thể là dữ liệu đo thực tế", "Mẫu luôn có kích thước lớn hơn tổng thể", "Tổng thể chỉ tính cho biến số, mẫu chỉ tính cho biến phân loại", "Tổng thể là toàn bộ đối tượng quan tâm, mẫu là tập con thu được"], "ans": 3, "exp": "Tổng thể là toàn bộ nhóm đối tượng ta muốn kết luận, còn mẫu là tập con thực tế được lấy ra để quan sát.", "trap": false}, {"id": 31, "week": 2, "cat": "Tính tay", "q": "Chương trình A có 72 hồ sơ được, 48 không được; chương trình B có 98 được, 182 không được. Tỷ lệ được học bổng trong chương trình A là?", "opts": ["48/120", "72/170", "72/400", "72/120"], "ans": 3, "exp": "Xét riêng trong chương trình A có 72 + 48 = 120 hồ sơ, nên tỷ lệ được là 72/120 = 60%.", "trap": false}, {"id": 32, "week": 2, "cat": "Tính tay", "q": "Với cùng bảng học bổng (A: 72 được, 48 trượt; B: 98 được, 182 trượt), trong số người ĐƯỢC học bổng, tỷ lệ thuộc A là?", "opts": ["72/120", "98/170", "72/400", "72/170"], "ans": 3, "exp": "Điều kiện là 'trong số người được học bổng', nên mẫu số là tổng cột Được: 72 + 98 = 170. Tỷ lệ là 72/170.", "trap": true}, {"id": 33, "week": 2, "cat": "Phản biện", "q": "Vì sao tỷ lệ 'thuộc A trong số người được học bổng' (72/170) khác với 'tỷ lệ được học bổng trong A' (72/120)?", "opts": ["Vì chương trình B có nhiều người hơn", "Vì hai tỷ lệ dùng mẫu số tham chiếu khác nhau", "Vì hai tỷ lệ có tử số khác nhau", "Vì tổng số hồ sơ không chia hết cho 10"], "ans": 1, "exp": "Cả hai đều có chung tử số 72 nhưng khác mẫu số: một cái chia cho tổng cột Được (170), cái kia chia cho tổng hàng A (120).", "trap": true}, {"id": 34, "week": 2, "cat": "Tính tay", "q": "Tỷ lệ đạt của A là 60%, của B là 35%. Nếu hai chương trình có số hồ sơ bằng nhau thì tỷ lệ đạt chung của cả hai là bao nhiêu?", "opts": ["50,0%", "45,0%", "47,5%", "42,5%"], "ans": 2, "exp": "Khi cỡ nhóm bằng nhau (trọng số 0,5 và 0,5), tỷ lệ chung là trung bình cộng: (60% + 35%)/2 = 47,5%.", "trap": false}, {"id": 35, "week": 2, "cat": "Phản biện", "q": "Tỷ lệ đạt chung thực tế của bảng (170/400 = 42,5%) khác với 47,5% khi hai nhóm bằng nhau vì lý do nào?", "opts": ["Tổng hai tỷ lệ riêng phải bằng 100%", "Trọng số quy mô của hai nhóm thay đổi", "Số hồ sơ trượt của nhóm A tăng lên", "Tỷ lệ riêng của từng nhóm thay đổi"], "ans": 1, "exp": "Trong bảng gốc B có tới 280 hồ sơ (70%) còn A có 120 (30%), nên tỷ lệ chung bị kéo gần về phía B (35%).", "trap": false}, {"id": 36, "week": 2, "cat": "Python", "q": "Bảng `t` có 2 hàng 'A', 'B' và 2 cột 'được', 'không được'. Biểu thức `t.loc['A', 'được'] / t['được'].sum()` tính tỷ lệ nào?", "opts": ["Tỷ lệ được học bổng chung cả khoa", "Tỷ lệ thuộc A trong toàn bộ hồ sơ", "Tỷ lệ được học bổng trong nhóm A", "Tỷ lệ thuộc A trong số được học bổng"], "ans": 3, "exp": "Mẫu số `t['được'].sum()` là tổng cột 'được', nên biểu thức tính tỷ lệ thuộc A trong số hồ sơ được học bổng.", "trap": true}, {"id": 37, "week": 2, "cat": "Tính tay", "q": "Mẫu 5 nhiệt độ máy A là: 68, 70, 71, 72, 74 (°C). Trung bình mẫu và trung vị của máy A lần lượt là?", "opts": ["70,5 và 71", "71,5 và 71", "71 và 71", "71 và 72"], "ans": 2, "exp": "Tổng = 355, trung bình = 355/5 = 71. Dãy đã sắp xếp có 5 số nên trung vị là số thứ 3 bằng 71.", "trap": false}, {"id": 38, "week": 2, "cat": "Tính tay", "q": "Với mẫu 5 nhiệt độ máy A (68, 70, 71, 72, 74) có trung bình 71, phương sai mẫu (chia n-1) là bao nhiêu?", "opts": ["2,24 (°C)²", "4,0 (°C)²", "20,0 (°C)²", "5,0 (°C)²"], "ans": 3, "exp": "Tổng bình phương độ lệch = (-3)² + (-1)² + 0² + 1² + 3² = 20. Chia cho n - 1 = 4 được 20/4 = 5,0 (°C)².", "trap": true}, {"id": 39, "week": 2, "cat": "Lý thuyết", "q": "Nếu dữ liệu nhiệt độ đo bằng °C thì đơn vị của phương sai mẫu và độ lệch chuẩn mẫu lần lượt là?", "opts": ["°C và °C", "(°C)² và °C", "(°C)² và (°C)²", "Không đơn vị và °C"], "ans": 1, "exp": "Phương sai bình phương độ lệch nên có đơn vị (°C)²; độ lệch chuẩn lấy căn bậc hai nên quay về đơn vị gốc °C.", "trap": false}, {"id": 40, "week": 2, "cat": "Lý thuyết", "q": "Khi mẫu dữ liệu có phân phối lệch mạnh hoặc chứa giá trị ngoại lai lớn, cặp đặc trưng nào bền vững hơn?", "opts": ["Trung vị và khoảng tứ phân vị IQR", "Trung bình và độ lệch chuẩn", "Trung vị và phương sai mẫu", "Trung bình và khoảng biến thiên"], "ans": 0, "exp": "Trung vị và IQR chỉ phụ thuộc vào vị trí thứ hạng ở giữa mẫu nên ít bị kéo lệch bởi các giá trị cực đoan.", "trap": false}, {"id": 41, "week": 2, "cat": "Tính tay", "q": "Cho mẫu đã sắp xếp gồm 10 giá trị: 4, 5, 5, 6, 6, 7, 7, 8, 8, 9. Trung vị và IQR (tính theo trung vị hai nửa) là?", "opts": ["6,5 và 3", "6,5 và 2", "6 và 3", "7 và 3"], "ans": 0, "exp": "Trung vị = (6+7)/2 = 6,5. Nửa dưới {4,5,5,6,6} có Q1 = 5; nửa trên {7,7,8,8,9} có Q3 = 8. Vậy IQR = 8 - 5 = 3.", "trap": false}, {"id": 42, "week": 2, "cat": "Tính tay", "q": "Nếu sửa giá trị cuối của mẫu {4, 5, 5, 6, 6, 7, 7, 8, 8, 9} từ 9 thành 30, đại lượng nào sau đây KHÔNG thay đổi?", "opts": ["Trung bình mẫu", "Khoảng biến thiên", "Phương sai mẫu", "Trung vị và IQR"], "ans": 3, "exp": "Giá trị 30 vẫn nằm ở cuối dãy nên vị trí giữa (6,5), Q1 (5) và Q3 (8) giữ nguyên; chỉ trung bình, range và phương sai tăng mạnh.", "trap": true}, {"id": 43, "week": 2, "cat": "Tính tay", "q": "Với mẫu đã sửa (Q1 = 5, Q3 = 8, IQR = 3), hàng rào trên theo quy tắc 1,5×IQR là bao nhiêu và 30 có phải ngoại lai không?", "opts": ["11,0 và có", "9,5 và có", "12,5 và có", "12,5 và không"], "ans": 2, "exp": "Hàng rào trên = Q3 + 1,5×IQR = 8 + 1,5×3 = 12,5. Vì 30 > 12,5 nên 30 là giá trị ngoại lai.", "trap": false}, {"id": 44, "week": 2, "cat": "Tính tay", "q": "Trong mẫu {4, 5, 5, 6, 6, 7, 7, 8, 8, k}, tìm k nhỏ nhất để trung bình của 10 giá trị đạt ít nhất 8?", "opts": ["k = 24", "k = 25", "k = 19", "k = 20"], "ans": 0, "exp": "Tổng 9 số đầu bằng 56. Để trung bình >= 8 cần tổng 10 số >= 80, suy ra k >= 80 - 56 = 24.", "trap": false}, {"id": 45, "week": 2, "cat": "Python", "q": "Trong pandas, lệnh `df.groupby('may')['nhiet_do'].var(ddof=1)` với mỗi máy có 5 lần đo sẽ tính đại lượng nào?", "opts": ["Phương sai chia mẫu số 5 theo máy", "Phương sai của hai trung bình máy", "Độ lệch chuẩn mẫu chia mẫu số 4", "Phương sai mẫu chia mẫu số 4 theo máy"], "ans": 3, "exp": "Tham số `ddof=1` (Delta Degrees of Freedom) dùng mẫu số n - 1 = 4 cho mỗi nhóm máy.", "trap": true}, {"id": 46, "week": 2, "cat": "Python", "q": "Trong NumPy, `x.var()` (không truyền `ddof`) khác với pandas `s.var()` ở điểm nào?", "opts": ["NumPy mặc định ddof=0, pandas mặc định ddof=1", "Cả hai đều mặc định chia cho n - 1", "Cả hai đều mặc định chia cho n", "NumPy mặc định ddof=1, pandas mặc định ddof=0"], "ans": 0, "exp": "Rất dễ nhầm: `np.var` mặc định chia n (`ddof=0`), còn `pd.Series.var` mặc định chia n - 1 (`ddof=1`).", "trap": true}, {"id": 47, "week": 2, "cat": "Python", "q": "Cho mảng `x` gồm 10 số; đặt `y = x.copy(); y[-1] = 30`. Nếu không dùng `.copy()` mà viết `y = x` thì chuyện gì xảy ra?", "opts": ["y chỉ sao chép nửa đầu của x", "Mảng gốc x cũng bị sửa phần tử cuối thành 30", "y tự động sắp xếp lại tăng dần", "Python báo lỗi cú pháp"], "ans": 1, "exp": "Gán `y = x` chỉ tạo tham chiếu tới cùng vùng nhớ; sửa `y[-1]` sẽ làm hỏng luôn mảng gốc `x`.", "trap": false}, {"id": 48, "week": 2, "cat": "Lý thuyết", "q": "Để so sánh cả vị trí lẫn độ phân tán giữa hai nhóm mà mỗi nhóm chỉ có 5 quan sát, biểu đồ nào phù hợp nhất?", "opts": ["Biểu đồ tròn", "Biểu đồ đường nối hai nhóm", "Hai biểu đồ điểm dùng chung thang đo", "Biểu đồ cột chỉ vẽ hai trung bình"], "ans": 2, "exp": "Với cỡ mẫu nhỏ (5 điểm/nhóm), biểu đồ điểm dùng chung trục cho thấy trọn vẹn từng điểm mà không giấu phân tán.", "trap": false}, {"id": 49, "week": 2, "cat": "Lý thuyết", "q": "Một phân phối lệch phải (right-skewed) thường có mối quan hệ nào giữa trung bình và trung vị?", "opts": ["Không liên quan đến hình dạng", "Trung bình luôn bằng trung vị", "Trung bình lớn hơn trung vị", "Trung bình nhỏ hơn trung vị"], "ans": 2, "exp": "Đuôi dài bên phải kéo trung bình lên cao hơn trung vị.", "trap": false}, {"id": 50, "week": 2, "cat": "Lý thuyết", "q": "Khoảng tứ phân vị (IQR) đo độ rộng của phần nào trong tập dữ liệu đã sắp xếp?", "opts": ["Toàn bộ 100% dữ liệu", "50% dữ liệu nằm ở chính giữa", "25% dữ liệu lớn nhất", "95% dữ liệu quanh trung bình"], "ans": 1, "exp": "IQR = Q3 - Q1 là độ rộng chứa 50% số quan sát ở phần giữa của phân phối.", "trap": false}, {"id": 51, "week": 2, "cat": "Phản biện", "q": "Nếu chỉ biết trung bình gộp của 10 phép đo từ 2 máy (mỗi máy 5 lần) mà bỏ dữ liệu gốc, ta KHÔNG xác định được cặp nào?", "opts": ["Trung bình gộp và tổng số máy", "Tổng số phép đo của hai máy", "Tổng 10 phép đo và cỡ mẫu", "Trung bình và phương sai riêng từng máy"], "ans": 3, "exp": "Từ trung bình gộp chỉ khôi phục được tổng 10 số, không thể biết sự phân bổ hay biến động riêng của từng máy.", "trap": false}, {"id": 52, "week": 2, "cat": "Tính tay", "q": "Một mẫu có các giá trị 2, 2, 2, 2, 2. Độ lệch chuẩn mẫu và IQR của mẫu này lần lượt là?", "opts": ["1 và 0", "2 và 0", "0 và 0", "0 và 2"], "ans": 2, "exp": "Mọi giá trị đều bằng trung bình và bằng các tứ phân vị nên mọi thước đo phân tán đều bằng 0.", "trap": false}, {"id": 53, "week": 2, "cat": "Tính tay", "q": "Cộng thêm 10 vào tất cả các quan sát trong một mẫu dữ liệu. Trung bình và độ lệch chuẩn mẫu thay đổi thế nào?", "opts": ["Trung bình tăng 10, độ lệch chuẩn không đổi", "Trung bình không đổi, độ lệch chuẩn tăng 10", "Cả hai đều không đổi", "Cả hai đều tăng thêm 10"], "ans": 0, "exp": "Tịnh tiến toàn bộ dữ liệu dịch chuyển trung tâm thêm 10 nhưng giữ nguyên khoảng cách giữa các điểm.", "trap": false}, {"id": 54, "week": 2, "cat": "Tính tay", "q": "Nhân tất cả các quan sát trong một mẫu với 3. Phương sai mẫu và độ lệch chuẩn mẫu thay đổi thế nào?", "opts": ["Phương sai nhân 3, độ lệch chuẩn nhân 3", "Cả hai đều không đổi", "Phương sai nhân 9, độ lệch chuẩn nhân 3", "Phương sai nhân 3, độ lệch chuẩn nhân 9"], "ans": 2, "exp": "Độ lệch nhân 3 nên bình phương độ lệch (phương sai) nhân 3² = 9, còn độ lệch chuẩn nhân |3| = 3.", "trap": false}, {"id": 55, "week": 2, "cat": "Lý thuyết", "q": "Trên biểu đồ hộp (boxplot), đường kẻ nằm ngang bên trong chiếc hộp biểu diễn đại lượng nào?", "opts": ["Mốt của mẫu", "Trung bình mẫu", "Độ lệch chuẩn", "Trung vị mẫu"], "ans": 3, "exp": "Đường ngang bên trong hộp biểu diễn trung vị (Q2), hai cạnh hộp là Q1 và Q3.", "trap": false}, {"id": 56, "week": 2, "cat": "Lý thuyết", "q": "Biểu đồ tần suất (histogram) khác biểu đồ cột (bar chart) cơ bản ở điểm nào?", "opts": ["Bar chart không cần trục tung bắt đầu từ 0", "Histogram chỉ vẽ tối đa 5 cột", "Histogram dùng cho biến số liên tục/rời rạc chia khoảng, bar chart cho biến phân loại", "Histogram dùng để nối các điểm theo thời gian"], "ans": 2, "exp": "Histogram nhóm các giá trị của biến số vào các khoảng liên tiếp (bins) để xem hình dạng phân phối.", "trap": false}, {"id": 57, "week": 2, "cat": "Phản biện", "q": "Hai mẫu có cùng trung bình bằng 50, mẫu X có độ lệch chuẩn 2, mẫu Y có độ lệch chuẩn 15. Kết luận nào đúng?", "opts": ["Mẫu Y chắc chắn có trung vị lớn hơn", "Mẫu X có cỡ mẫu lớn hơn mẫu Y", "Mẫu X tập trung quanh 50 chặt hơn mẫu Y", "Mẫu Y ổn định hơn mẫu X"], "ans": 2, "exp": "Độ lệch chuẩn nhỏ hơn cho thấy các quan sát trong mẫu X ít dao động quanh trung bình hơn.", "trap": false}, {"id": 58, "week": 2, "cat": "Python", "q": "Cho mảng NumPy `x = np.array([10, 20, 30, 40])`. Kết quả của `np.median(x)` là bao nhiêu?", "opts": ["30.0", "22.5", "25.0", "20.0"], "ans": 2, "exp": "Mẫu có 4 phần tử (số chẵn), nên trung vị là trung bình hai số giữa: (20 + 30)/2 = 25.0.", "trap": false}, {"id": 59, "week": 2, "cat": "Lý thuyết", "q": "Quy tắc hàng rào dưới để phát hiện giá trị ngoại lai thấp trên boxplot là gì?", "opts": ["Trung bình - 1,5 × SD", "Q2 - 1,5 × IQR", "Q1 - 1,5 × IQR", "Q1 - 3,0 × IQR"], "ans": 2, "exp": "Hàng rào dưới chuẩn là Q1 - 1,5×IQR; mọi quan sát nhỏ hơn ngưỡng này bị đánh dấu là ngoại lai.", "trap": false}, {"id": 60, "week": 2, "cat": "Phản biện", "q": "Báo cáo chỉ nêu 'thu nhập trung bình của công ty là 25 triệu/tháng' khi có 1 giám đốc lương 500 triệu và 49 nhân viên lương 15 triệu. Vấn đề là gì?", "opts": ["Cần đổi đơn vị sang nghìn đồng để hết lệch", "Thu nhập là biến phân loại nên không tính được trung bình", "Trung bình bị kéo mạnh bởi ngoại lai, không phản ánh nhân viên điển hình", "Phép chia trung bình bị tính sai"], "ans": 2, "exp": "Một giá trị ngoại lai quá lớn kéo trung bình lên xa mức 15 triệu của 98% nhân viên; cần báo cáo thêm trung vị.", "trap": false}, {"id": 61, "week": 3, "cat": "Lý thuyết", "q": "Theo Ngữ pháp đồ họa (Grammar of Graphics), ba thành phần cốt lõi tạo nên một biểu đồ thống kê là gì?", "opts": ["Trục hoành, trục tung và màu sắc", "Dữ liệu, tiêu đề và chú giải", "Dữ liệu, ánh xạ và dạng hình học", "Dữ liệu, bảng tần số và trung bình"], "ans": 2, "exp": "Ngữ pháp đồ họa phân tích mọi biểu đồ thành: Dữ liệu + Ánh xạ thuộc tính hình ảnh + Dạng hình học (+ Nhóm/Faceting).", "trap": false}, {"id": 62, "week": 3, "cat": "Phản biện", "q": "So sánh `aes(color='species')` và `geom_point(color='steelblue')` trong plotnine. Hai cách dùng màu này khác nhau thế nào?", "opts": ["Cách 2 tạo thêm chú giải loài tự động", "Cách 1 đổi màu nền, cách 2 đổi màu trục", "Cả hai đều là ánh xạ biến theo dữ liệu", "Cách 1 là ánh xạ theo biến, cách 2 là thiết lập màu cố định"], "ans": 3, "exp": "Đặt trong `aes()` nghĩa là biến dữ liệu điều khiển màu (ánh xạ); đặt ngoài `aes()` chỉ là thiết lập hiển thị cố định.", "trap": true}, {"id": 63, "week": 3, "cat": "Phản biện", "q": "Vì sao không nên nối 6 cá thể chim (hay các sinh viên các năm học khác nhau) bằng biểu đồ đường theo thứ tự nhập dữ liệu?", "opts": ["Vì thứ tự nhập không phải quỹ đạo liên tục của cùng một đơn vị", "Vì biểu đồ đường không hỗ trợ tô màu theo nhóm", "Vì biểu đồ đường chỉ dùng cho biến phân loại", "Vì chiều dài cánh là biến số"], "ans": 0, "exp": "Đường nối ngầm tạo ra một quá trình liên tục/quỹ đạo giữa các cá thể độc lập mà thực tế dữ liệu không có.", "trap": true}, {"id": 64, "week": 3, "cat": "Tính tay", "q": "Doanh thu hai năm là 98 và 102 tỷ đồng. Nếu cắt trục tung của biểu đồ cột bắt đầu ở 97 tỷ thì tỷ số chiều cao nhìn thấy là bao nhiêu?", "opts": ["102/98 (khoảng 1,04)", "5 lần", "4 lần", "3 lần"], "ans": 1, "exp": "Phần cột nhìn thấy lần lượt là 98 - 97 = 1 và 102 - 97 = 5, nên tỷ số chiều cao nhìn thấy là 5/1 = 5 lần dù chỉ tăng 4,08%.", "trap": true}, {"id": 65, "week": 3, "cat": "Tính tay", "q": "Với doanh thu 98 và 102 tỷ đồng, cần đặt giới hạn dưới $h < 98$ của trục tung ở mức nào để cột sau nhìn cao gấp 3 lần cột trước?", "opts": ["h = 95 tỷ", "h = 94 tỷ", "h = 97 tỷ", "h = 96 tỷ"], "ans": 3, "exp": "Giải $3(98 - h) = 102 - h \\iff 2h = 192 \\iff h = 96$ tỷ (khi đó phần nhìn thấy là 2 và 6, đúng gấp 3 lần).", "trap": true}, {"id": 66, "week": 3, "cat": "Lý thuyết", "q": "Khi đặc tả một biểu đồ cột đúng để so sánh doanh thu hay tỷ lệ giữa các nhóm, yêu cầu bắt buộc với trục tung là gì?", "opts": ["Cắt trục để phóng đại sự khác biệt", "Bắt đầu từ giá trị nhỏ nhất của mẫu", "Luôn chuyển sang thang logarit", "Bắt đầu từ 0 để chiều dài cột tỷ lệ với giá trị thật"], "ans": 3, "exp": "Biểu đồ cột mã hóa độ lớn bằng chiều dài cột; cắt trục tung làm thay đổi mẫu số chiều cao và gây ảo giác phóng đại.", "trap": true}, {"id": 67, "week": 3, "cat": "Phản biện", "q": "Phát biểu: 'Biểu đồ đường + điểm luôn tốt hơn biểu đồ chỉ có đường vì chứa nhiều thông tin hơn' là đúng hay sai?", "opts": ["Đúng trong mọi trường hợp", "Đúng khi dữ liệu có trên 1000 điểm", "Sai vì thêm lớp có thể gây chồng lấp và tăng tải thị giác", "Sai vì phần mềm không cho phép vẽ hai lớp"], "ans": 2, "exp": "Biểu đồ tốt tối ưu cho câu hỏi cần trả lời; khi dữ liệu dày, thêm điểm sẽ làm rối và che xu hướng chính.", "trap": false}, {"id": 68, "week": 3, "cat": "Python", "q": "Khi muốn Việt hóa tên trục và chú giải của biểu đồ trong `plotnine`, cách làm đúng chuẩn là gì?", "opts": ["Dùng lệnh `.rename()` trước mọi bước tính", "Đổi trực tiếp tên cột trong bảng dữ liệu gốc", "Dùng lớp `+ labs(x=..., y=..., color=...)`", "Ghi đè lại tham số trong `aes()`"], "ans": 2, "exp": "Tên biến thuộc cấu trúc dữ liệu nên giữ nguyên; dùng `+ labs(...)` chỉ đổi nhãn hiển thị cho người đọc.", "trap": false}, {"id": 69, "week": 3, "cat": "Python", "q": "Trong đoạn mã `msleep_raw.assign(log_bodywt=np.log(msleep_raw['bodywt']*1000))`, phương thức `.assign()` làm gì?", "opts": ["Sắp xếp các hàng theo thứ tự tăng dần", "Gộp nhóm các loài theo cân nặng", "Tạo bảng mới có thêm cột `log_bodywt` mà không sửa bảng gốc", "Lọc bỏ các hàng có cân nặng nhỏ"], "ans": 2, "exp": "`.assign()` trả về DataFrame mới có bổ sung (hoặc cập nhật) cột mới tính từ biểu thức, giữ nguyên bảng gốc.", "trap": true}, {"id": 70, "week": 3, "cat": "Python", "q": "Thao tác `large = msleep.query('log_bodywt > 12')` làm thay đổi kích thước bảng `msleep` như thế nào?", "opts": ["Giảm số cột, giữ nguyên số hàng", "Không đổi số hàng hay số cột", "Giảm số hàng, giữ nguyên số cột", "Giảm cả số hàng và số cột"], "ans": 2, "exp": "Lọc (`.query()`) giữ lại các quan sát (hàng) thỏa điều kiện và giữ nguyên toàn bộ các cột của bảng.", "trap": false}, {"id": 71, "week": 3, "cat": "Phản biện", "q": "So sánh hai tập con: A = `query('log_bodywt > 12 and sleep_total < 5')` và B = `query('log_bodywt > 12 or sleep_total < 5')`. Nhận xét nào đúng?", "opts": ["Tập A luôn lớn hơn tập B", "Tập B không thể nhỏ hơn tập A vì B là hợp còn A là giao", "Tập A chứa mọi loài ngủ dưới 5 giờ", "Hai tập luôn có cùng số hàng"], "ans": 1, "exp": "`and` lấy giao (điều kiện chặt hơn, phải thỏa cả hai) nên số hàng của A luôn nhỏ hơn hoặc bằng B (`or`, lấy hợp).", "trap": false}, {"id": 72, "week": 3, "cat": "Python", "q": "Trong pandas, việc đảo thứ tự hai lệnh `.query('log_bodywt > 12')` và `.sort_values('log_bodywt', ascending=False)` có làm đổi kết quả cuối không?", "opts": ["Làm mất các giá trị lớn nhất", "Báo lỗi vì phải sắp xếp trước khi lọc", "Làm thay đổi tập quan sát cuối cùng", "Không làm đổi tập quan sát lẫn thứ tự đầu ra"], "ans": 3, "exp": "`.sort_values()` chỉ đổi thứ tự hàng mà không đổi nội dung, nên đảo với `.query()` vẫn cho cùng tập 9 quan sát đã sắp giảm dần.", "trap": false}, {"id": 73, "week": 3, "cat": "Phản biện", "q": "Xét chuỗi A: lọc `sleep_total > 8` rồi `groupby('vore').size()`, sau đó lọc `n > 18`; và chuỗi B: `groupby('vore').size()` rồi lọc `n > 18`. Hai chuỗi có giống nhau không?", "opts": ["Giống nhau vì đều lọc theo ngưỡng 18", "Khác nhau: A tìm nhóm có >18 loài ngủ trên 8h, B tìm nhóm có >18 loài tổng cộng", "Khác nhau ở số cột nhưng cùng số hàng", "Giống nhau vì `groupby` có tính giao hoán với `query`"], "ans": 1, "exp": "Thứ tự lọc trước hay sau khi tóm tắt theo nhóm làm thay đổi hoàn toàn câu hỏi thống kê mà đoạn mã trả lời.", "trap": true}, {"id": 74, "week": 3, "cat": "Python", "q": "Tại sao trong chuỗi `msleep.groupby('vore', dropna=False).size()` slide lại thêm tham số `dropna=False`?", "opts": ["Để giữ nhóm có giá trị `vore` bị thiếu thành một hàng riêng", "Để thay mọi giá trị thiếu bằng số 0", "Để chỉ giữ các mức thực sự xuất hiện", "Để xóa toàn bộ các hàng bị thiếu dữ liệu"], "ans": 0, "exp": "Mặc định pandas bỏ qua nhóm `NaN` khi `groupby`; `dropna=False` ép giữ lại nhóm bị thiếu để không mất quan sát.", "trap": true}, {"id": 75, "week": 3, "cat": "Python", "q": "Trong đoạn mã `subset.groupby('species', observed=True).agg(...)`, tham số `observed=True` có tác dụng gì khi `species` là kiểu `category`?", "opts": ["Chỉ nhóm các mức thực sự xuất hiện trong `subset`", "Tự động lọc bỏ các giá trị ngoại lai", "Tính trung bình trên toàn bộ bảng gốc", "Bắt buộc giữ lại cả các mức đã bị lọc bỏ"], "ans": 0, "exp": "Sau khi lọc bỏ loài `Adelie`, `observed=True` giúp bảng kết quả không in thêm hàng trống cho mức `Adelie`.", "trap": true}, {"id": 76, "week": 3, "cat": "Python", "q": "Trong chuỗi `msleep.groupby('vore').size().reset_index(name='n').query('n > 18')`, lệnh `.reset_index(name='n')` dùng để làm gì?", "opts": ["Xóa chỉ mục và bỏ cột `vore`", "Đổi số đếm `n` sang tỷ lệ phần trăm", "Sắp xếp lại bảng theo thứ tự chữ cái", "Đưa `vore` thành cột thường và đặt tên cột đếm là `n`"], "ans": 3, "exp": "`.groupby().size()` trả về Series không có tên cột; `.reset_index(name='n')` biến nó thành DataFrame 2 cột `vore` và `n` để `.query('n > 18')` chạy được.", "trap": true}, {"id": 77, "week": 3, "cat": "Python", "q": "Đoạn mã `msleep.assign(gt_8=msleep['sleep_total']>8).groupby('vore').agg(p=('gt_8','mean'))` dùng `'mean'` trên cột logic `True/False` để tính gì?", "opts": ["Thời gian ngủ trung bình của từng nhóm", "Tỷ lệ loài ngủ trên 8 giờ trong từng nhóm", "Độ lệch chuẩn thời gian ngủ", "Tổng số loài ngủ trên 8 giờ"], "ans": 1, "exp": "Python quy đổi `True=1, False=0`, nên trung bình cộng của cột logic chính bằng tỷ lệ quan sát thỏa điều kiện.", "trap": true}, {"id": 78, "week": 3, "cat": "Lý thuyết", "q": "Để trả lời câu hỏi 'Thời gian ngủ trung bình của TỪNG chế độ ăn là bao nhiêu?', ta nên dùng thao tác nào?", "opts": ["Dùng `.groupby('vore')` rồi tóm tắt", "Vẽ biểu đồ đường nối các loài", "Chỉ dùng `.query()` cho một nhóm", "Chỉ dùng `.sort_values('vore')`"], "ans": 0, "exp": "Lọc dành cho một tập con cụ thể; nhóm (`groupby`) áp dụng cùng phép tóm tắt lên mọi mức của biến phân loại.", "trap": false}, {"id": 79, "week": 3, "cat": "Lý thuyết", "q": "Trong Tuần 3, khái niệm 'điều kiện hóa' (conditioning) dữ liệu có nghĩa là gì?", "opts": ["Nghiên cứu biến Y hoặc quan hệ (X, Y) bên trong từng mức của biến Z", "Xóa toàn bộ các giá trị nằm ngoài khoảng tin cậy", "Chứng minh quan hệ nhân quả bằng thí nghiệm", "Chuyển mọi biến phân loại sang biến số"], "ans": 0, "exp": "Điều kiện hóa trong phân tích dữ liệu là tách theo tập con/nhóm (lọc, groupby, tô màu, faceting) để soi cấu trúc ẩn.", "trap": false}, {"id": 80, "week": 3, "cat": "Tính tay", "q": "Thuật toán A đúng 81/90 ca dễ và 1/10 ca khó; thuật toán B đúng 19/20 ca dễ và 16/80 ca khó. Thuật toán nào có tỷ lệ gộp cao hơn?", "opts": ["A cao hơn (82% so với 35%)", "B cao hơn (82% so với 35%)", "B cao hơn (95% so với 90%)", "Hai thuật toán bằng nhau"], "ans": 0, "exp": "Khi gộp: A đạt (81+1)/100 = 82%, B đạt (19+16)/100 = 35%, dù trong cả hai nhóm Dễ (95%>90%) và Khó (20%>10%) B đều thắng A!", "trap": false}, {"id": 81, "week": 3, "cat": "Phản biện", "q": "Cơ chế toán học cốt lõi tạo ra sự đảo chiều trong Nghịch lý Simpson (B thắng cả 2 nhóm nhưng A thắng khi gộp) là gì?", "opts": ["Sai số làm tròn khi chia tỷ lệ", "Tỷ lệ gộp là trung bình có trọng số và hai nhóm có cơ cấu trọng số rất lệch", "Dữ liệu bị thiếu nhiều giá trị NaN", "Do không dùng biểu đồ cột từ 0"], "ans": 1, "exp": "A nhận 90% tác vụ dễ còn B gánh 80% tác vụ khó; sự chênh lệch trọng số này lấn át so sánh trong từng nhóm.", "trap": true}, {"id": 82, "week": 3, "cat": "Tính tay", "q": "Giao dịch toàn bộ: ĐT 24/800, MT 4/400. Miền Bắc: ĐT 2/200, MT 2/100. Tỷ lệ gian lận của ĐT và MT ở Ngoài miền Bắc là?", "opts": ["2/600 và 22/300", "22/800 và 2/400", "22/600 và 2/300", "24/600 và 4/300"], "ans": 2, "exp": "Lấy Toàn bộ trừ Miền Bắc theo từng cột (tử trừ tử, mẫu trừ mẫu): ĐT = 22/600 (3,67%), MT = 2/300 (0,67%).", "trap": true}, {"id": 83, "week": 3, "cat": "Phản biện", "q": "Trong bài toán giao dịch gian lận, nếu lọc bỏ hết giao dịch hợp lệ (chỉ giữ `gian_lan == 1`) trước khi `groupby`, đại lượng nào VẪN tính được trực tiếp?", "opts": ["Tổng số giao dịch hợp lệ", "Số vụ gian lận theo từng thiết bị và vùng", "Tỷ lệ gian lận theo từng thiết bị", "Nguy cơ gian lận của từng vùng"], "ans": 1, "exp": "Xóa giao dịch hợp lệ làm mất mẫu số nên không tính được tỷ lệ/nguy cơ, nhưng vẫn đếm được số vụ gian lận.", "trap": true}, {"id": 84, "week": 3, "cat": "Python", "q": "Cột `gian_lan` mã hóa 1 (gian lận) và 0 (hợp lệ). Lệnh `df[df.gian_lan==1].groupby(['vung','thiet_bi'])['gian_lan'].mean()` sẽ luôn trả về gì?", "opts": ["Luôn trả về 0.0 ở mọi nhóm", "Tổng số vụ gian lận mỗi nhóm", "Tỷ lệ gian lận đúng của từng nhóm", "Luôn trả về 1.0 ở mọi nhóm có gian lận"], "ans": 3, "exp": "Vì đã lọc chỉ giữ các hàng `gian_lan == 1`, trung bình của toàn số 1 luôn bằng 1.0 (sai hoàn toàn so với tỷ lệ gian lận).", "trap": true}, {"id": 85, "week": 3, "cat": "Phản biện", "q": "Biểu đồ phân tán gộp cho thấy tải máy chủ càng cao thì thông lượng càng cao, nhưng khi tô màu theo loại máy thì trong từng loại tải tăng làm thông lượng giảm. Đây là hiện tượng gì?", "opts": ["Nghịch lý Simpson do biến ẩn (loại máy chủ)", "Hiện tượng đa cộng tuyến hoàn hảo", "Lỗi cắt trục tung trên biểu đồ", "Ngoại suy ngoài miền dữ liệu"], "ans": 0, "exp": "Biểu đồ gộp đã trộn sự chênh lệch giữa hai loại máy (Chuẩn vs Hiệu năng cao) với xu hướng giảm theo tải trong cùng một loại máy.", "trap": false}, {"id": 86, "week": 3, "cat": "Phản biện", "q": "Phát biểu: 'Nếu điều kiện hóa theo một biến Z làm mối liên hệ rõ ràng hơn, ta đã chứng minh được quan hệ nhân quả' là đúng hay sai?", "opts": ["Sai chỉ khi Z là biến số", "Đúng nếu cỡ mẫu đủ lớn", "Đúng nếu không có giá trị thiếu", "Sai vì vẫn có thể còn biến ẩn và thiếu thiết kế can thiệp"], "ans": 3, "exp": "Điều kiện hóa giúp mô tả cấu trúc tốt hơn, không tự động biến liên hệ quan sát thành tác động nhân quả.", "trap": true}, {"id": 87, "week": 3, "cat": "Lý thuyết", "q": "Trong dữ liệu chim cánh cụt, 50,3% cá thể nặng trên 4000g. Vì sao không thể kết luận 'loài không liên quan đến khả năng vượt 4000g'?", "opts": ["Vì khối lượng là biến liên tục", "Vì 50,3% quá gần 50%", "Vì chưa tính trung vị khối lượng", "Vì tỷ lệ gộp có thể che giấu chênh lệch rất lớn giữa từng loài"], "ans": 3, "exp": "Khi điều kiện hóa theo loài: Gentoo tới 99,2% vượt 4000g, còn Adelie và Chinstrap chỉ khoảng 22–23%.", "trap": false}, {"id": 88, "week": 3, "cat": "Python", "q": "Cho lệnh `plt.bar([1, 2], [98, 102]); plt.ylim(97, 103)`. Nhận định nào mô tả đúng hình vẽ tạo ra?", "opts": ["Dữ liệu bị biến đổi thành 97 và 103", "Tỷ số chiều cao nhìn thấy bằng 102/98", "Trục tung tự động chuẩn hóa về phần trăm", "Hai cột hiển thị chiều cao 1 và 5 dù chênh lệch thật là 4"], "ans": 3, "exp": "`plt.ylim(97, 103)` chỉ cắt khung nhìn trục tung bắt đầu từ 97, làm phần cột hiện ra cao 1 và 5.", "trap": false}, {"id": 89, "week": 3, "cat": "Python", "q": "Trong `penguins`, bảng có 344 hàng nhưng có 2 hàng thiếu số đo mỏ. Khi chạy `ggplot(penguins, aes(x='bill_length_mm', y='bill_depth_mm')) + geom_point()`, có bao nhiêu điểm được vẽ?", "opts": ["344 điểm, 2 điểm thiếu đặt ở gốc 0", "Báo lỗi không vẽ được biểu đồ", "342 điểm có đủ cả hai số đo", "340 điểm sau khi bỏ ngoại lai"], "ans": 2, "exp": "Các hàng thiếu tọa độ x hoặc y không thể định vị trên mặt phẳng nên bị bỏ qua khi vẽ, còn 342 điểm.", "trap": false}, {"id": 90, "week": 3, "cat": "Lý thuyết", "q": "Hành động thay đổi điều kiện lọc `.query()` SAU KHI đã xem kết quả chỉ để ép ra kết luận mong muốn vi phạm nguyên tắc nào?", "opts": ["Nguyên tắc chọn dạng hình học", "Phân biệt giữa lọc hợp lệ từ câu hỏi và chọn lọc tùy tiện", "Quy tắc đổi nhãn bằng labs()", "Nguyên tắc chia ô faceting"], "ans": 1, "exp": "Tiêu chí lọc hợp lệ phải xuất phát từ câu hỏi nghiên cứu trước khi xem kết quả và phải báo cáo rõ phạm vi tập con.", "trap": false}, {"id": 91, "week": 4, "cat": "Lý thuyết", "q": "Khi đọc một biểu đồ phân tán giữa hai biến số trước khi tính toán, ta cần quan sát 4 yếu tố nào?", "opts": ["Trung bình, trung vị, IQR và mốt", "Hướng, dạng, độ mạnh và quan sát bất thường", "Số hàng, số cột, đơn vị và nhãn", "Hệ số chặn, phần dư, SSE và bậc tự do"], "ans": 1, "exp": "Luôn kiểm tra 4 đặc trưng: hướng (dương/âm), dạng (tuyến tính/phi tuyến), độ mạnh và điểm bất thường/đòn bẩy cao.", "trap": false}, {"id": 92, "week": 4, "cat": "Lý thuyết", "q": "Tính chất nào sau đây KHÔNG đúng về hệ số tương quan Pearson $r$?", "opts": ["Đối xứng giữa $x$ và $y$: $r(x,y) = r(y,x)$", "Luôn thỏa mãn $-1 \\le r \\le 1$", "Không có đơn vị đo", "$r = 0$ chứng tỏ hai biến hoàn toàn độc lập"], "ans": 3, "exp": "$r = 0$ chỉ nghĩa là không có liên hệ TUYẾN TÍNH; hai biến vẫn có thể liên hệ phi tuyến chặt chẽ (như $y = x^2$).", "trap": true}, {"id": 93, "week": 4, "cat": "Tính tay", "q": "Nếu biến đổi $x' = 5 - 3x$ (giữ nguyên $y$) thì hệ số tương quan $r(x', y)$ liên hệ thế nào với $r(x, y)$?", "opts": ["Bằng $r(x, y)$", "Bằng $-r(x, y)$", "Bằng $-3r(x, y)$", "Bằng $5 - 3r(x, y)$"], "ans": 1, "exp": "Cộng hằng số không đổi $r$; nhân với số âm ($b = -3 < 0$) làm đảo chiều mọi độ lệch chuẩn hóa nên $r$ đổi dấu thành $-r$.", "trap": true}, {"id": 94, "week": 4, "cat": "Tính tay", "q": "Nếu đổi đơn vị biến $y$ bằng cách nhân mọi giá trị của $y$ với 10 (giữ nguyên $x$), đại lượng nào sau đây giữ nguyên?", "opts": ["Hệ số chặn $b_0$", "Tổng bình phương phần dư SSE", "Hệ số tương quan Pearson $r$", "Hệ số góc hồi quy $b_1$"], "ans": 2, "exp": "Nhân $y$ với 10 khiến $b_0, b_1$ nhân 10 và SSE nhân 100, nhưng $r$ chuẩn hóa theo $s_y$ nên hoàn toàn bất biến.", "trap": true}, {"id": 95, "week": 4, "cat": "Tính tay", "q": "Cho 5 điểm $x = (-2, -1, 0, 1, 2)$ và $y = x^2 = (4, 1, 0, 1, 4)$. Hệ số tương quan Pearson $r$ và đường hồi quy OLS là?", "opts": ["$r = 0$ và $\\hat{y} = 2$", "$r = 1$ và $\\hat{y} = x^2$", "$r = -1$ và $\\hat{y} = 2$", "$r = 0$ và $\\hat{y} = 0$"], "ans": 0, "exp": "Do đối xứng quanh $x=0$ nên $S_{xy} = 0 \\Rightarrow r = 0, b_1 = 0$, còn $b_0 = \\bar{y} = 10/5 = 2$, nên $\\hat{y} = 2$.", "trap": true}, {"id": 96, "week": 4, "cat": "Tính tay", "q": "Với dữ liệu $y = x^2$ trên $x = (-2, -1, 0, 1, 2)$ và đường hồi quy $\\hat{y} = 2$, phần dư tại $x = 0$ và $x = 2$ lần lượt là?", "opts": ["+2 và 0", "-2 và +2", "+2 và -2", "0 và +2"], "ans": 1, "exp": "Phần dư luôn là $e = y - \\hat{y}$: tại $x=0$ có $e = 0 - 2 = -2$; tại $x=2$ có $e = 4 - 2 = +2$.", "trap": true}, {"id": 97, "week": 4, "cat": "Tính tay", "q": "Chỉ giữ lại 3 cặp có $x \\ge 0$ của $y = x^2$: $(0,0), (1,1), (2,4)$. Tổng tích độ lệch $S_{xy}$ của 3 cặp này bằng bao nhiêu?", "opts": ["4", "6", "2", "0"], "ans": 0, "exp": "$\\bar{x} = 1, \\bar{y} = 5/3$. $S_{xy} = (-1)(-5/3) + 0 + (1)(7/3) = 12/3 = 4 > 0$, nên tương quan trên nhánh này dương.", "trap": true}, {"id": 98, "week": 4, "cat": "Lý thuyết", "q": "Phương trình đường hồi quy tuyến tính đơn ước lượng được viết chuẩn bằng ký hiệu nào?", "opts": ["$\\hat{y} = b_0 + b_1 x$", "$\\hat{y} = b_0 + b_1 \\hat{x}$", "$e = b_0 + b_1 x$", "$y = b_0 + b_1 \\hat{x}$"], "ans": 0, "exp": "Biến đầu vào $x$ là giá trị quan sát thật nên KHÔNG đội mũ; chỉ có giá trị khớp $\\hat{y}$ đội mũ.", "trap": true}, {"id": 99, "week": 4, "cat": "Lý thuyết", "q": "Hai điều kiện chuẩn (normal equations) thu được khi tối thiểu hóa $\\text{SSE} = \\sum (y_i - b_0 - b_1 x_i)^2$ là gì?", "opts": ["$\\sum e_i^2 = 0$ và $\\sum x_i = 0$", "$\\sum e_i = 1$ và $\\sum y_i e_i = 0$", "$\\sum e_i = 0$ và $\\sum x_i e_i = 0$", "$\\sum \\hat{y}_i = 0$ và $\\sum x_i e_i = 0$"], "ans": 2, "exp": "Lấy đạo hàm riêng SSE theo $b_0$ và $b_1$ bằng 0 cho $\\sum e_i = 0$ (phần dư cân bằng quanh 0) và $\\sum x_i e_i = 0$.", "trap": false}, {"id": 100, "week": 4, "cat": "Tính tay", "q": "Biết $\\bar{x} = 3, \\bar{y} = 4, S_{xx} = 10, S_{xy} = 9$. Phương trình đường hồi quy OLS có hệ số chặn là?", "opts": ["$\\hat{y} = 1,0 + 1,0x$", "$\\hat{y} = 1,3 + 0,9x$", "$\\hat{y} = 0,9 + 1,3x$", "$\\hat{y} = 1,3 - 0,9x$"], "ans": 1, "exp": "$b_1 = S_{xy}/S_{xx} = 9/10 = 0,9$; $b_0 = \\bar{y} - b_1\\bar{x} = 4 - 0,9(3) = 1,3$.", "trap": false}, {"id": 101, "week": 4, "cat": "Tính tay", "q": "Với đường hồi quy $\\hat{y} = 1,3 + 0,9x$, tại điểm quan sát $(x=4, y=4)$, giá trị khớp và phần dư lần lượt là?", "opts": ["4,0 và -0,9", "4,9 và +0,9", "3,6 và +0,4", "4,9 và -0,9"], "ans": 3, "exp": "$\\hat{y} = 1,3 + 0,9(4) = 4,9$. Phần dư $e = y - \\hat{y} = 4 - 4,9 = -0,9$ (điểm thật nằm dưới đường khớp).", "trap": true}, {"id": 102, "week": 4, "cat": "Tính tay", "q": "Biết $\\bar{x} = 10, s_x = 2, \\bar{y} = 20, s_y = 6, r = -0,5$. Hệ số góc $b_1$ và hệ số chặn $b_0$ là?", "opts": ["$b_1 = -1,5$ và $b_0 = 5$", "$b_1 = 1,5$ và $b_0 = 5$", "$b_1 = -0,167$ và $b_0 = 21,67$", "$b_1 = -1,5$ và $b_0 = 35$"], "ans": 3, "exp": "$b_1 = r(s_y/s_x) = -0,5(6/2) = -1,5$; $b_0 = \\bar{y} - b_1\\bar{x} = 20 - (-1,5)(10) = 35$.", "trap": false}, {"id": 103, "week": 4, "cat": "Lý thuyết", "q": "Đường hồi quy bình phương tối thiểu (có hệ số chặn) luôn đi qua điểm đặc biệt nào?", "opts": ["Điểm trung bình $(\\bar{x}, \\bar{y})$", "Điểm trung vị $(Q_2(x), Q_2(y))$", "Điểm có phần dư lớn nhất", "Gốc tọa độ $(0, 0)$"], "ans": 0, "exp": "Từ $b_0 = \\bar{y} - b_1\\bar{x}$, thay $x = \\bar{x}$ vào phương trình luôn cho $\\hat{y} = \\bar{y}$.", "trap": false}, {"id": 104, "week": 4, "cat": "Phản biện", "q": "Mô hình $\\widehat{\\text{Poverty}} = 64,68 - 0,62\\,\\text{Graduates}$ xây trên các bang có Graduates từ 77% đến 92%. Dùng mô hình tính Poverty tại Graduates = 20% mắc lỗi gì?", "opts": ["Nhầm phương sai với độ lệch chuẩn", "Lỗi tính toán đại số", "Đảo ngược biến giải thích và đáp ứng", "Ngoại suy xa ngoài phạm vi dữ liệu quan sát"], "ans": 3, "exp": "Về đại số vẫn thay $x=20$ được, nhưng về thống kê là ngoại suy rất xa đám mây dữ liệu nên không đáng tin.", "trap": false}, {"id": 105, "week": 4, "cat": "Phản biện", "q": "Trên biểu đồ phần dư (vẽ $e_i$ theo $x_i$), nếu thấy các điểm tạo thành hình đường cong chữ U rõ rệt thì chẩn đoán là gì?", "opts": ["Độ biến thiên thay đổi theo $x$", "Mối liên hệ thực tế có cấu trúc phi tuyến mà đường thẳng bỏ sót", "Mô hình đã chứng minh quan hệ nhân quả", "Tổng phần dư không bằng 0"], "ans": 1, "exp": "Đường cong hệ thống trên biểu đồ phần dư chứng tỏ mô hình tuyến tính chưa tóm tắt hết dạng quan hệ.", "trap": false}, {"id": 106, "week": 4, "cat": "Phản biện", "q": "Trên biểu đồ phần dư, nếu đám mây điểm mở rộng dần từ trái sang phải tạo hình 'cái phễu' thì điều gì đang xảy ra?", "opts": ["Đường hồi quy không đi qua $(\\bar{x}, \\bar{y})$", "Dữ liệu bị nhập trùng lặp", "Hệ số tương quan chắc chắn bằng 0", "Độ phân tán của $Y$ quanh đường khớp thay đổi theo $x$"], "ans": 3, "exp": "Dạng cái phễu cho thấy phương sai phần dư không đồng nhất theo $x$ (mức biến thiên tăng dần theo $x$).", "trap": false}, {"id": 107, "week": 4, "cat": "Phản biện", "q": "Năm điểm đầu bám sát đường $y = x$ ($r = 0,995$). Khi thêm một điểm $(10, 0)$ nằm rất xa về phía phải theo trục $x$, điều gì có thể xảy ra?", "opts": ["Hệ số chặn giữ nguyên bằng 0", "Đường khớp và $r$ hầu như không đổi", "Cả dấu của $r$ lẫn hệ số góc có thể đảo từ dương sang âm", "Tổng bình phương phần dư giảm về 0"], "ans": 2, "exp": "Điểm $(10, 0)$ có đòn bẩy (leverage) rất cao theo trục $x$, đủ sức kéo ngược cả đường hồi quy và đảo dấu $r$.", "trap": false}, {"id": 108, "week": 4, "cat": "Lý thuyết", "q": "Trong hồi quy đa biến $\\widehat{\\text{price}} = -24,5 + 1,64\\,\\text{food} + 1,88\\,\\text{decor}$, cách diễn giải chuẩn cho hệ số 1,64 là?", "opts": ["Tăng 1 điểm food làm giá tăng chắc chắn 1,64", "Cùng điểm decor, nhà hàng cao hơn 1 điểm food được khớp giá cao hơn trung bình 1,64", "Nếu bỏ decor đi thì hệ số food vẫn bằng 1,64", "Điểm food luôn chiếm 1,64% giá bữa ăn"], "ans": 1, "exp": "Diễn giải chuẩn phải có điều kiện 'giữ biến còn lại (decor) cố định' và dùng ngôn ngữ mô tả/khớp, tránh từ nhân quả 'làm tăng'.", "trap": true}, {"id": 109, "week": 4, "cat": "Lý thuyết", "q": "Trong mô hình $\\hat{y} = a + bx + cD$ với $D=1$ là bìa cứng và $D=0$ là bìa mềm, ràng buộc hình học nào được áp đặt lên hai nhóm?", "opts": ["Tổng phần dư của cả hai đường bằng 1", "Hai đường vuông góc nhau", "Hai đường có cùng hệ số chặn", "Hai đường song song (dùng chung hệ số góc $b$)"], "ans": 3, "exp": "Không có số hạng tương tác $x\\cdot D$ nên hai nhóm bị ép dùng chung một độ dốc $b$ và chỉ khác nhau hệ số chặn.", "trap": true}, {"id": 110, "week": 4, "cat": "Tính tay", "q": "Mô hình $\\hat{y} = a + bx + cD$ (với $D=1$ cho bìa cứng). Nếu đổi biến chỉ báo sang $D' = 1$ cho bìa mềm ($D' = 1 - D$), bộ hệ số mới là?", "opts": ["Hệ số chặn $a+c$, hệ số $x$ là $b$, hệ số $D'$ là $-c$", "Hệ số chặn $a-c$, hệ số $x$ là $b$, hệ số $D'$ là $-c$", "Giữ nguyên $a, b$ và đổi dấu $c$", "Đổi dấu cả $b$ và $c$"], "ans": 0, "exp": "Thay $D = 1 - D'$ vào $a + bx + c(1 - D') = (a + c) + bx - cD'$, giữ nguyên dự đoán cho mọi quan sát.", "trap": true}, {"id": 111, "week": 4, "cat": "Tính tay", "q": "Với mô hình $\\widehat{\\text{weight}} = 197,96 + 0,72\\,\\text{volume} - 184,05D$ ($D=1$ bìa mềm), mức tham chiếu là gì và giá trị khớp khi bìa mềm có volume = 500?", "opts": ["Bìa mềm; 557,96 g", "Bìa cứng; 557,96 g", "Bìa cứng; 373,91 g", "Bìa mềm; 373,91 g"], "ans": 2, "exp": "Mức tham chiếu ứng với $D=0$ là bìa cứng. Khi $D=1, \\text{volume}=500$: $197,96 + 0,72(500) - 184,05 = 373,91$ g.", "trap": false}, {"id": 112, "week": 4, "cat": "Phản biện", "q": "Khi chạy `smf.ols('Y ~ X1', data=df).fit()` và `smf.ols('Y ~ X1 + X2', data=df).fit()`, hệ số của `X1` đổi dấu từ dương sang âm. Phản ứng đúng nhất là gì?", "opts": ["Phải chọn hệ số có trị tuyệt đối lớn hơn", "Mô hình thứ hai đã chứng minh X1 gây giảm Y", "Hai hệ số trả lời hai câu hỏi điều kiện khác nhau (tổng thể vs giữ X2 cố định)", "Một trong hai mô hình tính sai"], "ans": 2, "exp": "Thêm $X_2$ đổi phép so sánh từ tổng thể sang trong cùng mức $X_2$ (hiện tượng đảo dấu kiểu Simpson trong hồi quy).", "trap": false}, {"id": 113, "week": 4, "cat": "Python", "q": "Trong `statsmodels.formula.api`, lệnh `m = smf.ols('weight ~ volume + C(cover)', data=books).fit()` dùng `C(cover)` để làm gì?", "opts": ["Tính hệ số tương quan giữa `weight` và `cover`", "Loại bỏ các hàng bị thiếu trong `cover`", "Báo cho phần mềm mã hóa các mức của `cover` thành biến chỉ báo", "Ép biến `cover` thành biến liên tục"], "ans": 2, "exp": "`C(...)` khai báo rõ biến phân loại để `statsmodels` tự chọn mức tham chiếu và tạo biến chỉ báo (dummy).", "trap": true}, {"id": 114, "week": 4, "cat": "Python", "q": "Sau khi khớp `m1 = smf.ols('Poverty ~ Graduates', data=df).fit()`, biết `m1.fittedvalues.iloc[0] = 11.36` và `m1.resid.iloc[0] = 5.44`. Giá trị quan sát gốc $y_0$ là?", "opts": ["-5,92", "5,92", "11,36", "16,80"], "ans": 3, "exp": "Vì $e_i = y_i - \\hat{y}_i$ nên $y_i = \\hat{y}_i + e_i = 11,36 + 5,44 = 16,80$.", "trap": false}, {"id": 115, "week": 4, "cat": "Python", "q": "Cho hai mảng NumPy `x, y`, đặt `u = x - x.mean()` và `v = y - y.mean()`. Biểu thức nào tính đúng hệ số góc hồi quy $y$ theo $x$?", "opts": ["`(u * v).sum() / (v * v).sum()`", "`(v * v).sum() / (u * u).sum()`", "`u.mean() * v.mean()`", "`(u * v).sum() / (u * u).sum()`"], "ans": 3, "exp": "Hệ số góc OLS là $b_1 = S_{xy}/S_{xx} = \\sum u_i v_i / \\sum u_i^2$.", "trap": false}, {"id": 116, "week": 4, "cat": "Python", "q": "Biểu thức `np.corrcoef(x, x**2)[0, 1]` dùng chỉ số `[0, 1]` để làm gì?", "opts": ["Tính độ dốc đường hồi quy", "Trích hệ số tương quan chéo $r(x, x^2)$ từ ma trận tương quan 2×2", "Lấy phần tử đầu tiên của mảng `x`", "Lấy xác suất độc lập giữa `x` và `x**2`"], "ans": 1, "exp": "`np.corrcoef` trả về ma trận đối xứng 2×2 có đường chéo bằng 1; vị trí `[0, 1]` (hoặc `[1, 0]`) là tương quan giữa hai mảng.", "trap": true}, {"id": 117, "week": 4, "cat": "Python", "q": "Trong hồi quy có biến chỉ báo $D$ ($D=1$ cho bìa cứng, $D=0$ cho bìa mềm) và phần dư `e`, lệnh `(D * e).sum()` kiểm tra tính chất nào của OLS?", "opts": ["Hai nhóm có cùng trung bình khối lượng", "Mọi cuốn bìa mềm có phần dư bằng 0", "Tổng phần dư của riêng các cuốn bìa cứng bằng 0", "Tổng bình phương phần dư bằng 0"], "ans": 2, "exp": "Đây là điều kiện chuẩn thứ ba $\\sum D_i e_i = 0$: vì $D_i=0$ với bìa mềm nên tổng này chỉ còn tổng phần dư của bìa cứng.", "trap": false}, {"id": 118, "week": 4, "cat": "Python", "q": "Trong `pandas`, so sánh `df['Poverty'].corr(df['Graduates'])` và `df['Graduates'].corr(df['Poverty'])`. Hai kết quả này thế nào?", "opts": ["Trái dấu nhau", "Khác nhau theo tỷ số $s_y/s_x$", "Là nghịch đảo của nhau", "Hoàn toàn bằng nhau"], "ans": 3, "exp": "Hệ số tương quan Pearson có tính đối xứng $r(x, y) = r(y, x)$, còn hệ số góc hồi quy thì không đối xứng.", "trap": false}, {"id": 119, "week": 4, "cat": "Phản biện", "q": "Tại sao không thể nhìn hệ số góc $b_1 = 50$ của mô hình A lớn hơn $b_1 = 0,5$ của mô hình B để kết luận mô hình A có mối liên hệ mạnh hơn?", "opts": ["Vì $b_1$ luôn nằm trong $[-1, 1]$", "Vì chỉ hệ số chặn $b_0$ mới đo độ mạnh", "Vì $b_1$ không có dấu âm", "Vì $b_1$ phụ thuộc vào đơn vị đo của $x$ và $y$"], "ans": 3, "exp": "Chỉ cần đổi đơn vị $x$ từ mét sang cm là $b_1$ giảm 100 lần dù mối liên hệ giữ nguyên; đo độ mạnh phải dùng $r$.", "trap": false}, {"id": 120, "week": 4, "cat": "Lý thuyết", "q": "Khi khớp riêng hai đường thẳng cho 2 nhóm (4 tham số) so với khớp một mô hình chung có biến chỉ báo (3 tham số song song) trên cùng dữ liệu, tổng SSE sẽ thế nào?", "opts": ["SSE khớp riêng luôn nhỏ hơn hoặc bằng SSE mô hình chung", "SSE mô hình chung luôn bằng 0", "Hai SSE luôn bằng nhau", "SSE khớp riêng luôn lớn hơn hoặc bằng SSE mô hình chung"], "ans": 0, "exp": "Khớp riêng thả lỏng ràng buộc song song (thêm 1 tham số độ dốc) nên không bao giờ tệ hơn về SSE trên tập huấn luyện.", "trap": false}, {"id": 121, "week": 5, "cat": "Lý thuyết", "q": "Hai biến cố $A$ và $B$ được gọi là xung khắc khi nào?", "opts": ["$A \\cap B = \\emptyset$", "$P(A) + P(B) = 1$", "$P(A \\cap B) = P(A)P(B)$", "$A \\cup B = \\Omega$"], "ans": 0, "exp": "Xung khắc nghĩa là không thể đồng thời xảy ra ($A \\cap B = \\emptyset$); chúng không nhất thiết phủ kín không gian mẫu.", "trap": false}, {"id": 122, "week": 5, "cat": "Lý thuyết", "q": "Một vé hỗ trợ nhận đúng một trong 4 mức: thấp, trung bình, cao, khẩn cấp. Biến cố A (mức thấp) và B (mức cao) có quan hệ gì?", "opts": ["Không xung khắc", "Xung khắc nhưng không đối nhau", "Xung khắc và đối nhau", "Độc lập và xung khắc"], "ans": 1, "exp": "A và B không thể cùng xảy ra nên xung khắc, nhưng nếu A không xảy ra vé vẫn có thể ở mức trung bình hoặc khẩn cấp nên không đối nhau.", "trap": false}, {"id": 123, "week": 5, "cat": "Phản biện", "q": "Cho hai biến cố $A, B$ có xác suất dương ($P(A)>0, P(B)>0$). Nếu $A$ và $B$ xung khắc thì chúng có độc lập không?", "opts": ["Có, vì chúng không có điểm chung", "Có, nếu $P(A) + P(B) = 1$", "Chưa kết luận được nếu thiếu $P(A \\cup B)$", "Không, chúng chắc chắn phụ thuộc nhau"], "ans": 3, "exp": "Vì xung khắc nên $P(A \\cap B) = 0 \\neq P(A)P(B) > 0$. Biết A xảy ra làm xác suất B tụt ngay về 0 nên hai biến cố phụ thuộc.", "trap": true}, {"id": 124, "week": 5, "cat": "Lý thuyết", "q": "Theo định luật De Morgan, biến cố 'cả hai máy chủ A và B đều hoạt động bình thường' (không máy nào hỏng) viết bằng ký hiệu tập hợp là?", "opts": ["$A \\setminus B$", "$\\overline{A} \\cup \\overline{B}$", "$\\overline{A \\cup B} = \\overline{A} \\cap \\overline{B}$", "$\\overline{A \\cap B}$"], "ans": 2, "exp": "Không có máy nào hỏng là phần bù của 'ít nhất một máy hỏng' ($A \\cup B$), tức $\\overline{A \\cup B} = \\overline{A} \\cap \\overline{B}$.", "trap": true}, {"id": 125, "week": 5, "cat": "Phản biện", "q": "Biết $P(A) = 0,2$, $P(B) = 0,3$ và $A, B$ xung khắc ($P(A \\cap B) = 0$). Xác suất $P(A \\cup B)$ bằng bao nhiêu?", "opts": ["0,44", "0,5", "0,06", "1,0"], "ans": 1, "exp": "Quy tắc cộng: $P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = 0,2 + 0,3 - 0 = 0,5$. Cẩn thận không nhầm với $1 - P(A \\cap B)$!", "trap": true}, {"id": 126, "week": 5, "cat": "Tính tay", "q": "Trong 100 mối hàn, A đánh dấu 20, B đánh dấu 30, cả hai cùng đánh dấu 6. Xác suất chọn ngẫu nhiên 1 mối hàn được ĐÚNG MỘT người đánh dấu là?", "opts": ["0,44", "0,50", "0,06", "0,38"], "ans": 3, "exp": "Chỉ A có $20 - 6 = 14$, chỉ B có $30 - 6 = 24$, nên xác suất đúng một người đánh dấu là $(14 + 24)/100 = 0,38$.", "trap": false}, {"id": 127, "week": 5, "cat": "Tính tay", "q": "Trong 100 mối hàn trên (A đánh dấu 20, B đánh dấu 30, cả hai đánh dấu 6), kiểm tra xem hai biến cố A và B có độc lập không?", "opts": ["Không độc lập vì chúng không xung khắc", "Có độc lập vì $20 + 30 < 100$", "Không độc lập vì $14/100 \\times 24/100 \\neq 6/100$", "Có độc lập vì $P(A)P(B) = 0,2 \\times 0,3 = 0,06 = P(A \\cap B)$"], "ans": 3, "exp": "Phải dùng xác suất biên $P(A) = 20/100$ và $P(B) = 30/100$, KHÔNG dùng ô 'chỉ A' (14) hay 'chỉ B' (24)!", "trap": true}, {"id": 128, "week": 5, "cat": "Lý thuyết", "q": "Khi tung 1 đồng xu: nếu Ngửa thì tung xu tiếp, nếu Sấp thì gieo xúc xắc. Không gian mẫu có 8 kết quả $\\{HH, HT, T1..T6\\}$. Xác suất của $HH$ và $T1$ là?", "opts": ["$1/8$ và $1/12$", "$1/4$ và $1/12$", "Đều bằng $1/8$", "$1/2$ và $1/6$"], "ans": 1, "exp": "8 kết quả KHÔNG đồng khả năng: $P(HH) = (1/2)(1/2) = 1/4$, còn $P(T1) = (1/2)(1/6) = 1/12$.", "trap": false}, {"id": 129, "week": 5, "cat": "Phản biện", "q": "Vì sao lập luận của De Méré lấy $4 \\times (1/6) = 2/3$ để tính xác suất có ít nhất một mặt 6 trong 4 lần gieo xúc xắc là sai?", "opts": ["Vì xác suất phải nhỏ hơn $1/2$", "Vì xúc xắc không cân đối", "Vì các biến cố ra mặt 6 ở từng lần không xung khắc nên bị đếm lặp", "Vì 4 lần gieo phụ thuộc nhau"], "ans": 2, "exp": "Một ván có thể ra nhiều mặt 6; cộng trực tiếp đếm lặp các kết quả đó. Cách đúng là dùng phần bù: $1 - (5/6)^4 \\approx 0,518$.", "trap": false}, {"id": 130, "week": 5, "cat": "Tính tay", "q": "Một hệ thống có $n$ mô-đun hoạt động độc lập, mỗi mô-đun lỗi với xác suất $p$. Xác suất có ít nhất một mô-đun lỗi là?", "opts": ["$1 - (1 - p)^n$", "$np$", "$(1 - p)^n$", "$1 - p^n$"], "ans": 0, "exp": "Biến cố đối là 'không có mô-đun nào lỗi' có xác suất $(1 - p)^n$, nên ít nhất một lỗi là $1 - (1 - p)^n$.", "trap": false}, {"id": 131, "week": 5, "cat": "Phản biện", "q": "Trong vụ án Sally Clark, chuyên gia lấy $(1/8543)^2$ rồi kết luận xác suất bị cáo vô tội là 1/73 triệu. Hai sai lầm lớn nhất của lập luận này là gì?", "opts": ["Tự ý giả định độc lập và đảo ngược $P(\\text{bằng chứng}|\\text{vô tội})$ với $P(\\text{vô tội}|\\text{bằng chứng})$", "Tính sai phép bình phương và dùng cỡ mẫu nhỏ", "Bỏ qua biến cố đối của hai ca đột tử", "Dùng quy tắc cộng thay cho quy tắc nhân"], "ans": 0, "exp": "Hai ca trong cùng gia đình có thể không độc lập, và xác suất bằng chứng hiếm khi vô tội không đồng nghĩa xác suất vô tội thấp.", "trap": false}, {"id": 132, "week": 5, "cat": "Tính tay", "q": "Gieo 2 xúc xắc cân đối. Biết hai xúc xắc ra hai số chấm KHÁC nhau (30 cặp), xác suất có ít nhất một mặt 6 là bao nhiêu?", "opts": ["$1/6$", "$10/30 = 1/3$", "$11/30$", "$11/36$"], "ans": 1, "exp": "Cặp $(6,6)$ bị loại khỏi không gian điều kiện B (30 cặp), chỉ còn 10 cặp có mặt 6 là $(6,1..5)$ và $(1..5,6)$, nên $P = 10/30 = 1/3$.", "trap": false}, {"id": 133, "week": 5, "cat": "Tính tay", "q": "Gieo 2 xúc xắc cân đối. Đặt $E = \\{\\text{tổng bằng 6}\\}$ ($P(E)=5/36$) và $F = \\{\\text{xúc xắc 1 ra 4}\\}$. Tính $P(E|F)$ và kết luận độc lập?", "opts": ["$1/6$, phụ thuộc", "$1/5$, độc lập", "$5/36$, độc lập", "$1/36$, phụ thuộc"], "ans": 0, "exp": "Biết xúc xắc 1 ra 4 thì xúc xắc 2 phải ra 2 nên $P(E|F) = 1/6 \\neq 5/36 = P(E)$, suy ra $E$ và $F$ phụ thuộc.", "trap": false}, {"id": 134, "week": 5, "cat": "Tính tay", "q": "Hộp có 6 bi trắng, 9 bi đen. Rút 2 bi liên tiếp KHÔNG hoàn lại. Xác suất rút được đúng 1 bi trắng là?", "opts": ["$12/25$", "$30/210$", "$9/35$", "$18/35$"], "ans": 3, "exp": "$P = (6/15)(9/14) + (9/15)(6/14) = 108/210 = 18/35$.", "trap": false}, {"id": 135, "week": 5, "cat": "Tính tay", "q": "Hộp có 6 bi trắng, 9 bi đen. Rút 2 bi KHÔNG hoàn lại. Biết có ít nhất một bi trắng, xác suất cả hai đều trắng là?", "opts": ["$1/4$", "$1/7$", "$5/14$", "$5/23$"], "ans": 3, "exp": "$P(\\text{2 trắng}) = 30/210$; $P(\\text{ít nhất 1 trắng}) = 1 - 72/210 = 138/210$. Chia nhau được $30/138 = 5/23$.", "trap": false}, {"id": 136, "week": 5, "cat": "Phản biện", "q": "Khi chuyển phép rút 2 bi (6 trắng, 9 đen) từ KHÔNG hoàn lại sang CÓ hoàn lại, những xác suất nào trên sơ đồ cây thay đổi?", "opts": ["Chỉ nhánh ở lượt rút thứ nhất thay đổi", "Tất cả 6 nhánh trên cây đều thay đổi", "Lượt 1 giữ nguyên, cả 4 nhánh ở lượt 2 đều quay về $6/15$ và $9/15$", "Chỉ nhánh sau khi rút bi trắng thay đổi"], "ans": 2, "exp": "Hoàn lại bi giúp hộp trở về nguyên trạng sau lượt 1, nên lượt 1 không đổi còn toàn bộ 4 nhánh lượt 2 đổi về xác suất ban đầu.", "trap": true}, {"id": 137, "week": 5, "cat": "Lý thuyết", "q": "Cho phân hoạch $A_1, A_2, A_3$ của $\\Omega$ và biến cố lỗi $F$. Ba biến cố xung khắc có hợp bằng $F$ phải viết bằng ký hiệu nào?", "opts": ["$A_1, A_2, A_3$", "$A_1 \\cap F,\\ A_2 \\cap F,\\ A_3 \\cap F$", "$A_1 \\cup F,\\ A_2 \\cup F,\\ A_3 \\cup F$", "$F \\setminus A_1,\\ F \\setminus A_2,\\ F \\setminus A_3$"], "ans": 1, "exp": "Từng nhánh lỗi của mỗi nguồn là phép GIAO ($A_i \\cap F$: thuộc nguồn $i$ VÀ bị lỗi), tuyệt đối không viết dấu hợp $\\cup$!", "trap": true}, {"id": 138, "week": 5, "cat": "Tính tay", "q": "Nhà máy có 2 dây chuyền: A làm 60% sản lượng (lỗi 2%), B làm 40% sản lượng (lỗi 5%). Chọn ngẫu nhiên 1 sản phẩm, xác suất bị lỗi là?", "opts": ["0,032", "0,020", "0,035", "0,070"], "ans": 0, "exp": "Theo xác suất toàn phần: $P(L) = 0,60(0,02) + 0,40(0,05) = 0,012 + 0,020 = 0,032$.", "trap": false}, {"id": 139, "week": 5, "cat": "Tính tay", "q": "Với hai dây chuyền trên ($P(A)=0,6, P(L|A)=0,02; P(B)=0,4, P(L|B)=0,05$), biết sản phẩm bị lỗi, xác suất nó đến từ dây chuyền B là?", "opts": ["0,050", "0,625", "0,375", "0,400"], "ans": 1, "exp": "Theo Bayes: $P(B|L) = \\frac{0,40 \\times 0,05}{0,032} = \\frac{0,020}{0,032} = 0,625$.", "trap": false}, {"id": 140, "week": 5, "cat": "Lý thuyết", "q": "Trong định lý Bayes $P(A|F) = \\frac{P(A)P(F|A)}{P(F)}$, hai khái niệm 'xác suất tiên nghiệm' và 'xác suất hậu nghiệm' lần lượt là?", "opts": ["$P(F)$ và $P(A \\cap F)$", "$P(F|A)$ và $P(A|F)$", "$P(A|F)$ và $P(A)$", "$P(A)$ và $P(A|F)$"], "ans": 3, "exp": "Tiên nghiệm (Prior) là $P(A)$ trước khi quan sát $F$; hậu nghiệm (Posterior) là $P(A|F)$ sau khi đã biết $F$ xảy ra.", "trap": true}, {"id": 141, "week": 5, "cat": "Phản biện", "q": "Ba tài khoản email chiếm 70%, 20%, 10% lượng thư với tỷ lệ spam tương ứng 1%, 2%, 5%. Biết một thư là spam, tài khoản nào có xác suất hậu nghiệm cao nhất?", "opts": ["Tài khoản 1 vì tích $0,70 \\times 0,01 = 0,007$ lớn nhất", "Tài khoản 3 vì tỷ lệ spam 5% cao nhất", "Tài khoản 2 vì ở mức cân bằng", "Ba tài khoản có xác suất bằng nhau"], "ans": 0, "exp": "Xác suất hậu nghiệm tỷ lệ thuận với tích $P(A_i)P(B|A_i)$: TK1 = 0,007; TK2 = 0,004; TK3 = 0,005 $\\Rightarrow$ TK1 cao nhất.", "trap": true}, {"id": 142, "week": 5, "cat": "Tính tay", "q": "Kho có 20 phiếu: nguồn A có $d+1$ phiếu (lỗi 1/2), nguồn C có $10-d$ phiếu (lỗi 1/4). Với giá trị nguyên $d \\in \\{0..9\\}$ nào thì $P(A|F) > P(C|F)$?", "opts": ["$d \\in \\{5, 6, 7, 8, 9\\}$", "$d \\in \\{4, 5, 6, 7, 8, 9\\}$", "$d \\in \\{2, 3, 4, 5, 6, 7, 8, 9\\}$", "$d \\in \\{3, 4, 5, 6, 7, 8, 9\\}$"], "ans": 3, "exp": "So sánh hai tử số chung mẫu $P(F)>0$: $\\frac{d+1}{40} > \\frac{10-d}{80} \\iff 2d+2 > 10-d \\iff d > 8/3 \\Rightarrow d \\in \\{3..9\\}$.", "trap": false}, {"id": 143, "week": 5, "cat": "Tính tay", "q": "Hộp 1 có 2 trắng 1 đen; hộp 2 có 1 trắng 5 đen. Chuyển ngẫu nhiên 1 bi từ hộp 1 sang hộp 2 rồi rút 1 bi từ hộp 2. Xác suất rút được bi trắng ở hộp 2 là?", "opts": ["$2/7$", "$4/21$", "$1/3$", "$5/21$"], "ans": 3, "exp": "$P(B) = (2/3)(2/7) + (1/3)(1/7) = 4/21 + 1/21 = 5/21$.", "trap": false}, {"id": 144, "week": 5, "cat": "Tính tay", "q": "Trong bài toán chuyển bi trên ($P(B)=5/21$), biết viên lấy ra từ hộp 2 là bi trắng, xác suất viên đã chuyển sang cũng là bi trắng là?", "opts": ["$2/7$", "$4/5$", "$4/21$", "$2/3$"], "ans": 1, "exp": "$P(A|B) = \\frac{(2/3)(2/7)}{5/21} = \\frac{4/21}{5/21} = \\frac{4}{5}$.", "trap": false}, {"id": 145, "week": 5, "cat": "Python", "q": "Trong mô phỏng De Méré `game1 = rng.integers(1, 7, size=(50_000, 4))`, lệnh `(game1 == 6).any(axis=1).mean()` tính gì?", "opts": ["Tỷ lệ ván cả 4 lần đều ra mặt 6", "Xác suất lần gieo đầu tiên ra mặt 6", "Tỷ lệ ván có ít nhất một mặt 6 trong 4 lần gieo", "Số mặt 6 trung bình trong 4 lần gieo"], "ans": 2, "exp": "`.any(axis=1)` kiểm tra ngang từng hàng (từng ván) xem có ít nhất một lần ra 6 không, rồi `.mean()` tính tỷ lệ thắng.", "trap": true}, {"id": 146, "week": 5, "cat": "Python", "q": "Với mảng 3 chiều `game2 = rng.integers(1, 7, size=(50_000, 24, 2))`, cặp lệnh `(game2 == 6).all(axis=2).any(axis=1)` làm gì?", "opts": ["Kiểm tra từng lượt có ra cặp (6,6) rồi xem trong 24 lượt có ít nhất một cặp (6,6) không", "Chọn ngẫu nhiên 2 lượt trong 24 lượt", "Kiểm tra cả 24 lượt đều ra mặt 6", "Cộng tổng số chấm của 24 lượt"], "ans": 0, "exp": "`axis=2` là 2 viên xúc xắc (`.all` kiểm tra cặp 6-6); `axis=1` là 24 lượt (`.any` kiểm tra có ít nhất 1 cặp 6-6).", "trap": true}, {"id": 147, "week": 5, "cat": "Python", "q": "Cho `hop = np.arange(15)`. Lệnh nào mô phỏng đúng việc rút 2 bi liên tiếp KHÔNG hoàn lại từ hộp?", "opts": ["`rng.choice(hop, 1, replace=False)`", "`rng.choice(hop, 2, replace=True)`", "`rng.choice(hop, 2, replace=False)`", "`rng.integers(0, 15, size=2)`"], "ans": 2, "exp": "Tham số `size=2` là rút 2 phần tử, và `replace=False` đảm bảo không hoàn lại.", "trap": false}, {"id": 148, "week": 5, "cat": "Python", "q": "Cho hai mảng Boolean `A` và `B` độ dài 100 ứng với 100 mối hàn (có 6 mối cả hai đều đánh dấu). Lệnh `(A & B).mean()` trả về bao nhiêu?", "opts": ["$6/20$", "$44/100$", "$6/30$", "$6/100$"], "ans": 3, "exp": "`A & B` là phép giao hai mảng Boolean có 6 phần tử `True` trên tổng 100 phần tử, nên `.mean()` trả về $6/100$.", "trap": false}, {"id": 149, "week": 5, "cat": "Python", "q": "Cho mảng tỷ trọng nguồn `p` và mảng xác suất lỗi theo nguồn `q`. Đặt `w = p * q`, biểu thức `w[0] / w.sum()` tính xác suất nào?", "opts": ["$P(\\text{lỗi} | \\text{nguồn 0})$", "$P(\\text{lỗi})$", "$P(\\text{nguồn 0 và lỗi})$", "$P(\\text{nguồn 0} | \\text{lỗi})$"], "ans": 3, "exp": "`w[0]` là $P(A_0 \\cap F)$, `w.sum()` là $P(F)$, nên thương chính là xác suất hậu nghiệm Bayes $P(A_0 | F)$.", "trap": false}, {"id": 150, "week": 5, "cat": "Lý thuyết", "q": "Trong công thức Bayes $P(A_j | B) = \\frac{P(A_j)P(B|A_j)}{P(B)}$, tổng của tất cả các xác suất hậu nghiệm $\\sum_{j=1}^k P(A_j | B)$ luôn bằng bao nhiêu?", "opts": ["Bằng $1 - P(B)$", "Bằng $1$", "Phụ thuộc vào số nguồn $k$", "Bằng $P(B)$"], "ans": 1, "exp": "Vì $A_1, ..., A_k$ là phân hoạch của $\\Omega$, sau khi điều kiện hóa theo $B$ các xác suất hậu nghiệm tạo thành phân phối mới có tổng đúng bằng 1.", "trap": false}, {"id": 151, "week": 6, "cat": "Lý thuyết", "q": "Phát biểu nào đúng khi so sánh tần suất thực nghiệm $\\hat{p}_m(x)$ với xác suất lý thuyết $p_X(x)$ khi tăng số lần lặp $m$?", "opts": ["Biểu đồ lý thuyết cần thu thập mẫu mới vẽ được", "Khi $m = 5000$, tần suất chắc chắn bằng chính xác xác suất lý thuyết", "Sai lệch luôn giảm đơn điệu sau mỗi lần tăng $m$", "Tần suất thường tiến gần xác suất lý thuyết hơn nhưng không giảm đơn điệu mọi bước"], "ans": 3, "exp": "Dao động ngẫu nhiên có thể làm sai lệch tại $m=5000$ tạm nhỉnh hơn $m=500$ ở vài giá trị, dù xu hướng dài hạn là hội tụ.", "trap": false}, {"id": 152, "week": 6, "cat": "Lý thuyết", "q": "Hàm khối xác suất (PMF) $p_X(x)$ của biến ngẫu nhiên rời rạc $X$ phải thỏa mãn hai điều kiện nào?", "opts": ["$\\int p_X(x)dx = 1$ và $p_X(a) = 0$", "$p_X(x)$ không giảm và tiến về 1", "$p_X(x) \\ge 0$ và $\\sum_x p_X(x) = 1$", "$p_X(x) = 1/n$ với mọi $x$"], "ans": 2, "exp": "PMF gán xác suất tại từng giá trị rời rạc nằm trong $[0, 1]$ với tổng tất cả các giá trị bằng đúng 1.", "trap": false}, {"id": 153, "week": 6, "cat": "Lý thuyết", "q": "Đồ thị hàm phân phối tích lũy (CDF) $F_X(x) = P(X \\le x)$ của biến ngẫu nhiên rời rạc có đặc điểm gì?", "opts": ["Là hàm bậc thang không giảm, liên tục bên phải, bước nhảy bằng $P(X=x)$", "Là đường cong trơn liên tục khắp trục số", "Chỉ xác định tại các số nguyên", "Có tổng độ cao các bậc bằng vô cùng"], "ans": 0, "exp": "CDF xác định với mọi $x \\in \\mathbb{R}$, nhảy bậc tại các giá trị $X$ nhận với độ cao bước nhảy đúng bằng $P(X=x)$.", "trap": false}, {"id": 154, "week": 6, "cat": "Tính tay", "q": "Cho biến rời rạc $X$ nhận các giá trị 0, 1, 2 với PMF lần lượt 0,04; 0,32; 0,64. Giá trị $F_X(1,5)$ bằng bao nhiêu?", "opts": ["0,36", "0,00", "1,00", "0,32"], "ans": 0, "exp": "$F_X(1,5) = P(X \\le 1,5) = P(X=0) + P(X=1) = 0,04 + 0,32 = 0,36$. CDF xác định tại cả các số không nguyên!", "trap": true}, {"id": 155, "week": 6, "cat": "Tính tay", "q": "Biến rời rạc nhận giá trị nguyên $X$ có $F_X(2) = 0,45$, $F_X(3) = 0,70$. Khi đó $P(X < 3)$ và $P(X = 3)$ lần lượt là?", "opts": ["0,70 và 0,25", "0,25 và 0,45", "0,45 và 0,25", "0,45 và 0,70"], "ans": 2, "exp": "Với biến nguyên: $P(X < 3) = P(X \\le 2) = F_X(2) = 0,45$; còn $P(X=3) = F_X(3) - F_X(2) = 0,70 - 0,45 = 0,25$.", "trap": true}, {"id": 156, "week": 6, "cat": "Tính tay", "q": "Gieo 2 xúc xắc cân đối, gọi $M$ là giá trị LỚN NHẤT của hai mặt. Giá trị $F_M(3) = P(M \\le 3)$ và $P(M = 3)$ lần lượt là?", "opts": ["$3/36$ và $1/36$", "$9/36$ và $5/36$", "$9/36$ và $3/36$", "$6/36$ và $5/36$"], "ans": 1, "exp": "$M \\le 3$ có $3^2 = 9$ cặp nên $F_M(3) = 9/36$; $P(M=3) = F_M(3) - F_M(2) = 9/36 - 4/36 = 5/36$.", "trap": false}, {"id": 157, "week": 6, "cat": "Tính tay", "q": "Với $M = \\max(\\text{2 xúc xắc})$ ($F_M(k) = k^2/36$), xác suất $P(2 < M \\le 5)$ và $P(M = 5 | M \\le 5)$ lần lượt là?", "opts": ["$7/12$ và $16/25$", "$7/12$ và $9/25$", "$21/36$ và $9/36$", "$16/36$ và $9/25$"], "ans": 1, "exp": "$P(2<M\\le 5) = F_M(5) - F_M(2) = 21/36 = 7/12$; $P(M=5|M\\le 5) = (9/36)/(25/36) = 9/25$.", "trap": false}, {"id": 158, "week": 6, "cat": "Phản biện", "q": "Vì sao 6 giá trị $\\{1, 2, 3, 4, 5, 6\\}$ của $M = \\max(\\text{2 xúc xắc})$ KHÔNG đồng khả năng dù 36 cặp kết quả đồng khả năng?", "opts": ["Vì mỗi xúc xắc bị thiên lệch", "Vì $M$ là biến ngẫu nhiên liên tục", "Vì hai xúc xắc phụ thuộc nhau", "Vì mỗi giá trị của $M$ tương ứng với số lượng cặp kết quả khác nhau"], "ans": 3, "exp": "$M=1$ chỉ có 1 cặp $(1,1)$, còn $M=6$ có tới 11 cặp thỏa mãn nên xác suất của chúng rất khác nhau.", "trap": false}, {"id": 159, "week": 6, "cat": "Tính tay", "q": "Tung đồng xu cân đối 3 lần, gọi $X = (\\text{số mặt Ngửa}) - (\\text{số mặt Sấp})$. Xác suất $P(X = 0)$ bằng bao nhiêu?", "opts": ["$1/2$", "$0$", "$3/8$", "$1/4$"], "ans": 1, "exp": "Vì $X = 2N - 3$ luôn là số lẻ ($-3, -1, 1, 3$) nên $X$ không bao giờ bằng 0 $\\Rightarrow P(X=0) = 0$.", "trap": false}, {"id": 160, "week": 6, "cat": "Lý thuyết", "q": "Một phép thử có đúng 2 kết quả (đạt/lỗi), đặt $X=1$ nếu sản phẩm bị lỗi (xác suất $0,05$) và $X=0$ nếu đạt. Phân phối của $X$ là?", "opts": ["Đều rời rạc trên {0, 1}", "$\\text{Binomial}(2, 0,05)$", "$\\text{Poisson}(0,05)$", "$\\text{Bernoulli}(0,05)$"], "ans": 3, "exp": "Phép thử đơn hai kết quả là $\\text{Bernoulli}(p)$; từ 'thành công' ($X=1$) chỉ là quy ước cho sự kiện đang quan tâm.", "trap": false}, {"id": 161, "week": 6, "cat": "Lý thuyết", "q": "Điều kiện nào sau đây KHÔNG thuộc 4 điều kiện của mô hình phân phối Nhị thức $\\text{Binomial}(n, p)$?", "opts": ["Số phép thử $n$ cố định trước", "Mỗi phép thử có đúng 2 kết quả", "Rút không hoàn lại từ tổng thể hữu hạn nhỏ", "Các phép thử độc lập và $p$ không đổi"], "ans": 2, "exp": "Rút không hoàn lại từ tổng thể hữu hạn làm các lần rút phụ thuộc nhau và thay đổi xác suất, thuộc phân phối Siêu bội.", "trap": false}, {"id": 162, "week": 6, "cat": "Tính tay", "q": "Lô 40 sản phẩm có 6 lỗi. Kiểm tra 5 sản phẩm CÓ hoàn lại, gọi $X$ là số lỗi gặp được. Phân phối và $P(X \\ge 1)$ là?", "opts": ["$\\text{Binomial}(40, 6/40)$ và $1 - (6/40)^5$", "$\\text{Binomial}(5, 6/40)$ và $(6/40)^5$", "$\\text{Binomial}(5, 6/40)$ và $1 - (34/40)^5$", "$\\text{Hypergeometric}(40, 6, 5)$ và $1 - (34/40)^5$"], "ans": 2, "exp": "Rút có hoàn lại cho 5 lượt độc lập với $p = 6/40$; dùng phần bù $P(X \\ge 1) = 1 - P(X=0) = 1 - (34/40)^5$.", "trap": false}, {"id": 163, "week": 6, "cat": "Tính tay", "q": "Lô 40 sản phẩm có 6 lỗi. Kiểm tra 5 sản phẩm KHÔNG hoàn lại, gọi $X$ là số lỗi. Phân phối và $P(X = 1)$ là?", "opts": ["$\\text{Hypergeometric}(40, 6, 5)$ và $\\frac{\\binom{6}{1}\\binom{34}{4}}{\\binom{40}{5}}$", "$\\text{Hypergeometric}(40, 6, 5)$ và $\\frac{\\binom{6}{1}\\binom{40}{4}}{\\binom{40}{5}}$", "$\\text{Binomial}(5, 6/40)$ và $\\binom{5}{1}(6/40)(34/40)^4$", "$\\text{Hypergeometric}(40, 5, 6)$ và $\\frac{\\binom{6}{1}\\binom{34}{4}}{\\binom{40}{5}}$"], "ans": 0, "exp": "Rút không hoàn lại tuân theo $\\text{Hypergeometric}(N=40, K=6, n=5)$ với $P(X=1) = \\binom{6}{1}\\binom{34}{4}/\\binom{40}{5}$.", "trap": false}, {"id": 164, "week": 6, "cat": "Tính tay", "q": "Hộp có 2 bóng đỏ và 2 bóng xanh. Rút ngẫu nhiên 3 quả KHÔNG hoàn lại, gọi $X$ là số bóng đỏ. Các giá trị $X$ có thể nhận với xác suất dương là?", "opts": ["$\\{1, 2, 3\\}$", "$\\{1, 2\\}$", "$\\{0, 1, 2, 3\\}$", "$\\{0, 1, 2\\}$"], "ans": 1, "exp": "Chỉ có 2 đỏ và 2 xanh mà rút 3 quả không hoàn lại thì bắt buộc có ít nhất 1 đỏ và tối đa 2 đỏ, nên $P(X=0)=P(X=3)=0$.", "trap": true}, {"id": 165, "week": 6, "cat": "Tính tay", "q": "Một hộp có 10 lá thăm (6 lá ghi 1, 4 lá ghi 0). Rút 3 lá không hoàn lại. Xác suất rút được đúng 2 lá ghi 1 là?", "opts": ["0,60", "0,30", "0,50", "0,432"], "ans": 2, "exp": "$P(X=2) = \\frac{\\binom{6}{2}\\binom{4}{1}}{\\binom{10}{3}} = \\frac{15 \\times 4}{120} = \\frac{60}{120} = 0,5$.", "trap": false}, {"id": 166, "week": 6, "cat": "Lý thuyết", "q": "Mô hình phân phối $\\text{Poisson}(\\lambda)$ thích hợp nhất để mô tả đại lượng nào sau đây?", "opts": ["Thời gian chờ chính xác (tính bằng giây) giữa hai cuộc gọi", "Kết quả đạt hay không đạt của một sản phẩm duy nhất", "Số cuộc gọi đến tổng đài trong 10 phút với tốc độ trung bình ổn định", "Số sinh viên thuận tay trái trong 20 sinh viên rút không hoàn lại từ lớp 50 người"], "ans": 2, "exp": "Poisson đếm số lần sự kiện xảy ra trong khoảng thời gian/không gian cố định khi tốc độ ổn định và các khoảng rời nhau độc lập.", "trap": false}, {"id": 167, "week": 6, "cat": "Tính tay", "q": "Số lỗi phát hiện tuân theo Poisson với tốc độ trung bình 4 lỗi/phút. Trong 30 giây, tham số $\\lambda$ mới và xác suất có ít nhất 1 lỗi là?", "opts": ["$\\lambda = 2$ và $e^{-2}$", "$\\lambda = 2$ và $1 - e^{-2}$", "$\\lambda = 4$ và $1 - e^{-4}$", "$\\lambda = 8$ và $1 - e^{-8}$"], "ans": 1, "exp": "30 giây = 0,5 phút $\\Rightarrow \\lambda = 4 \\times 0,5 = 2$. Xác suất ít nhất 1 lỗi là $1 - P(X=0) = 1 - e^{-2}$.", "trap": false}, {"id": 168, "week": 6, "cat": "Tính tay", "q": "Cho $X \\sim \\text{Poisson}(3)$. Hai xác suất $P(X = 2)$ và $P(X \\ge 2)$ lần lượt bằng bao nhiêu?", "opts": ["$\\frac{9}{2}e^{-3}$ và $1 - 3e^{-3}$", "$3e^{-3}$ và $1 - 4e^{-3}$", "$\\frac{9}{2}e^{-3}$ và $1 - 4e^{-3}$", "$9e^{-3}$ và $1 - 3e^{-3}$"], "ans": 2, "exp": "$P(X=2) = e^{-3}3^2/2! = \\frac{9}{2}e^{-3}$; $P(X\\ge 2) = 1 - P(0) - P(1) = 1 - e^{-3} - 3e^{-3} = 1 - 4e^{-3}$.", "trap": false}, {"id": 169, "week": 6, "cat": "Tính tay", "q": "Với $X \\sim \\text{Poisson}(3)$, so sánh $P(X = 2 | X \\ge 1)$ và $P(X = 2 | X \\ge 2)$. Khẳng định nào đúng?", "opts": ["$P(X=2|X\\ge 1) < P(X=2|X\\ge 2)$", "Cả hai đều bằng $\\frac{9}{2}e^{-3}$", "$P(X=2|X\\ge 1) > P(X=2|X\\ge 2)$", "Hai xác suất bằng nhau"], "ans": 0, "exp": "Cùng tử số dương $\\frac{9}{2}e^{-3}$, nhưng mẫu $1 - e^{-3} > 1 - 4e^{-3} > 0$ nên $P(X=2|X\\ge 1) < P(X=2|X\\ge 2)$.", "trap": true}, {"id": 170, "week": 6, "cat": "Phản biện", "q": "Cho $X \\sim \\text{Poisson}(3)$. Nếu biết giờ đó có ít nhất 1 cuộc gọi ($X \\ge 1$), vì sao KHÔNG thể giữ nguyên PMF ban đầu của $\\text{Poisson}(3)$?", "opts": ["Vì $P(X=2)$ trở thành 0", "Vì tổng xác suất các giá trị còn lại nhỏ hơn 1, phải chuẩn hóa bằng cách chia $P(X \\ge 1)$", "Vì tham số 3 không còn là số nguyên", "Vì $X$ chuyển sang phân phối Nhị thức"], "ans": 1, "exp": "Khi loại bỏ $X=0$, tổng xác suất còn lại là $1 - e^{-3} < 1$, nên bắt buộc chia cho $1 - e^{-3}$ để có phân phối điều kiện hợp lệ.", "trap": true}, {"id": 171, "week": 6, "cat": "Phản biện", "q": "So sánh phạm vi giá trị của $X$ giữa mô hình Nhị thức/Siêu bội (kiểm tra $n=5$ sản phẩm) và mô hình Poisson (quan sát 30 giây).", "opts": ["Nhị thức/Siêu bội bị chặn trên ở $n=5$, còn Poisson không bị chặn trên hữu hạn ($0,1,2,...$)", "Cả hai đều nhận mọi giá trị thực không âm", "Cả hai đều bị chặn trên bởi 5", "Poisson bị chặn trên ở $\\lambda$, còn Nhị thức không bị chặn"], "ans": 0, "exp": "Nhị thức/Siêu bội cố định số lượt $n$ hữu hạn, còn Poisson cố định khoảng thời gian nên số sự kiện có thể nhận mọi số nguyên không âm.", "trap": false}, {"id": 172, "week": 6, "cat": "Python", "q": "Trong `scipy.stats`, với biến rời rạc $X \\sim \\text{Binomial}(12, 0,95)$, lệnh nào tính ĐÚNG xác suất 'có ít nhất 11 sản phẩm đạt' $P(X \\ge 11)$?", "opts": ["`1 - stats.binom.pmf(11, n=12, p=0.95)`", "`stats.binom.cdf(11, n=12, p=0.95)`", "`stats.binom.sf(10, n=12, p=0.95)`", "`stats.binom.sf(11, n=12, p=0.95)`"], "ans": 2, "exp": "Bẫy kinh điển của SciPy: `.sf(k)` tính $P(X > k)$ (KHÔNG có dấu bằng). Với biến nguyên, $P(X \\ge 11) = P(X > 10) = \\text{sf}(10)$.", "trap": true}, {"id": 173, "week": 6, "cat": "Python", "q": "Hộp có 10 lá thăm (6 lá ghi 1, 4 lá ghi 0), rút 3 lá không hoàn lại. Lệnh SciPy nào tính ĐÚNG $P(X = 2)$?", "opts": ["`stats.hypergeom.pmf(2, M=10, n=3, N=6)`", "`stats.hypergeom.pmf(2, M=10, n=6, N=3)`", "`stats.binom.pmf(2, n=3, p=0.6)`", "`stats.hypergeom.pmf(2, M=6, n=10, N=3)`"], "ans": 1, "exp": "Bẫy đảo ký hiệu SciPy: `M` là cỡ hộp (10), `n` nhỏ là số lá ghi 1 (6), còn `N` lớn lại là cỡ mẫu rút ra (3)!", "trap": true}, {"id": 174, "week": 6, "cat": "Python", "q": "Cho `X ~ Poisson(3)`. Biểu thức SciPy `poisson.pmf(2, 3) / (1 - poisson.cdf(1, 3))` tính xác suất có điều kiện nào?", "opts": ["$P(X = 2 | X \\ge 2)$", "$P(X = 2 | X \\le 1)$", "$P(X = 2 | X \\ge 1)$", "$P(X \\ge 2 | X = 1)$"], "ans": 0, "exp": "`1 - poisson.cdf(1, 3)` bằng $1 - P(X \\le 1) = P(X \\ge 2)$, nên thương tính $P(X = 2 | X \\ge 2)$.", "trap": true}, {"id": 175, "week": 6, "cat": "Python", "q": "Trong đoạn mã mô phỏng siêu bội: vòng lặp 5000 lần chạy `lan_rut = rng.choice(hop01, size=3, replace=False); ket_qua.append(lan_rut.sum())`. Ý nghĩa của `replace=False` ở đây là gì?", "opts": ["Chỉ không hoàn lại trong mỗi bộ 3 lá; sang lần lặp mới hộp lại đủ như cũ", "Loại bỏ các phần tử bằng 0 khỏi hộp", "Tính tổng của 5000 lần rút", "Không hoàn lại xuyên suốt cả 5000 lần lặp"], "ans": 0, "exp": "Mỗi vòng lặp mô phỏng một phép thử độc lập bắt đầu từ hộp đầy đủ, chỉ rút không hoàn lại trong 3 lá của chính phép thử đó.", "trap": false}, {"id": 176, "week": 6, "cat": "Python", "q": "Đoạn mã `tong = rng.integers(1, 7, size=(5000, 2)).sum(axis=1)` tạo ra mảng `tong` biểu diễn điều gì?", "opts": ["Hai mảng mỗi mảng có tổng 5000 phần tử", "Tổng số chấm của 5000 lần gieo hai xúc xắc", "Giá trị lớn nhất của hai xúc xắc", "Tổng của 5000 lần gieo một xúc xắc"], "ans": 1, "exp": "Mỗi hàng là 1 lượt gieo 2 xúc xắc (số từ 1 đến 6), `.sum(axis=1)` cộng ngang từng hàng ra tổng 2 mặt của 5000 lượt.", "trap": false}, {"id": 177, "week": 6, "cat": "Python", "q": "Lệnh `F = sum(max(i,j) <= 3 for i in range(1,7) for j in range(1,7)) / 36` lưu giá trị nào vào `F`?", "opts": ["$9/36$", "$3/36$", "$27/36$", "$5/36$"], "ans": 0, "exp": "Vòng lặp đếm số cặp $(i, j)$ có $\\max(i, j) \\le 3$ trong 36 cặp, tức $F_M(3) = 9/36$.", "trap": false}, {"id": 178, "week": 6, "cat": "Python", "q": "Trong `scipy.stats.poisson`, tên tham số biểu diễn số sự kiện trung bình $\\lambda$ là gì?", "opts": ["`p`", "`lam`", "`mu`", "`scale`"], "ans": 2, "exp": "Trong `scipy.stats.poisson`, tham số tốc độ $\\lambda$ được đặt tên là `mu` (ví dụ `stats.poisson.pmf(1, mu=4)`).", "trap": false}, {"id": 179, "week": 6, "cat": "Tính tay", "q": "Một cửa hàng có 10 bộ xích và 8 bộ trục. Xét 15 khách độc lập, gọi $X$ là số khách chọn loại xích. Điều kiện để đáp ứng đủ cả 15 khách là?", "opts": ["$X \\le 10$", "$7 \\le X \\le 10$", "$8 \\le X \\le 10$", "$X \\ge 8$"], "ans": 1, "exp": "Cần đồng thời đủ xích ($X \\le 10$) và đủ trục ($15 - X \\le 8 \\iff X \\ge 7$), suy ra $7 \\le X \\le 10$.", "trap": false}, {"id": 180, "week": 6, "cat": "Tính tay", "q": "Chọn ngẫu nhiên 1 số nguyên $N$ từ 1 đến 1000. Đặt $Y = 1$ nếu $N$ chia hết cho 3, ngược lại $Y = 0$. Phân phối của $N$ và $Y$ là?", "opts": ["Cả $N$ và $Y$ đều có phân phối đều rời rạc", "$N$ đều rời rạc trên {1..1000}, còn $Y \\sim \\text{Bernoulli}(0,333)$", "$N$ đều rời rạc và $Y \\sim \\text{Poisson}(333)$", "$N \\sim \\text{Binomial}(1000, 1/3)$ và $Y$ đều"], "ans": 1, "exp": "Có 333 bội của 3 trong 1000 số nên $P(Y=1) = 0,333 \\neq 0,5$; $N$ đều nhưng $Y$ không đều trên {0, 1}.", "trap": false}, {"id": 181, "week": 7, "cat": "Lý thuyết", "q": "Phát biểu nào sau đây đúng về kỳ vọng $E(X)$ của một biến ngẫu nhiên rời rạc $X$?", "opts": ["$E(X)$ chỉ tồn tại khi các kết quả đồng khả năng", "$E(X)$ luôn bằng trung vị của phân phối", "$E(X)$ là trung bình có trọng số theo xác suất và không nhất thiết nằm trong tập giá trị của $X$", "$E(X)$ luôn là một giá trị mà $X$ có thể nhận"], "ans": 2, "exp": "Kỳ vọng $E(X) = \\sum x p_X(x)$ là trung tâm dài hạn; ví dụ $E(X) = 1,6$ sản phẩm dù $X$ chỉ nhận 0, 1 hoặc 2.", "trap": false}, {"id": 182, "week": 7, "cat": "Phản biện", "q": "Cho $N$ là số người bạn đến ăn bánh ($N \\in \\{0, 1, 2\\}$) và phần bánh An nhận là $X = \\frac{1}{N+1}$. So sánh $E(X)$ với $\\frac{1}{E(N+1)}$.", "opts": ["Khác nhau ($7/12 \\neq 1/2$) vì nói chung $E[g(X)] \\neq g(E(X))$ với hàm phi tuyến", "Bằng nhau chỉ khi $N$ có phân phối nhị thức", "Luôn bằng nhau theo tính tuyến tính", "Không so sánh được vì thiếu phương sai của $N$"], "ans": 0, "exp": "Tính tuyến tính chỉ áp dụng cho hàm bậc nhất $aX + b$; với hàm phi tuyến $g(N) = 1/(N+1)$ thì $E[g(N)] \\neq g(E(N))$.", "trap": true}, {"id": 183, "week": 7, "cat": "Tính tay", "q": "Nhiệt độ $X$ (°C) có $E(X) = 25$ và $SD(X) = 3$. Đổi sang độ F bằng $Y = 1,8X + 32$. Kỳ vọng và độ lệch chuẩn của $Y$ là?", "opts": ["$E(Y) = 77$ và $SD(Y) = 9,72$", "$E(Y) = 77$ và $SD(Y) = 5,4$", "$E(Y) = 45$ và $SD(Y) = 5,4$", "$E(Y) = 77$ và $SD(Y) = 37,4$"], "ans": 1, "exp": "$E(Y) = 1,8(25)+32 = 77$; cộng 32 không đổi phân tán nên $SD(Y) = 1,8 \\times 3 = 5,4$ °F.", "trap": false}, {"id": 184, "week": 7, "cat": "Phản biện", "q": "Cho hai biến ngẫu nhiên độc lập $X$ và $Y$ có phương sai hữu hạn. Công thức nào đúng cho hiệu $X - Y$?", "opts": ["$SD(X - Y) = |SD(X) - SD(Y)|$", "$SD(X - Y) = SD(X) + SD(Y)$", "$\\operatorname{Var}(X - Y) = \\operatorname{Var}(X) + \\operatorname{Var}(Y)$", "$\\operatorname{Var}(X - Y) = \\operatorname{Var}(X) - \\operatorname{Var}(Y)$"], "ans": 2, "exp": "Dù là tổng hay hiệu của hai biến độc lập, phương sai luôn CỘNG lại: $\\operatorname{Var}(X \\pm Y) = \\operatorname{Var}(X) + \\operatorname{Var}(Y)$; độ lệch chuẩn không cộng trực tiếp.", "trap": true}, {"id": 185, "week": 7, "cat": "Lý thuyết", "q": "Hai công thức $\\operatorname{Var}(X) = E[(X - \\mu)^2]$ và $\\operatorname{Var}(X) = E(X^2) - [E(X)]^2$ có mối quan hệ như thế nào?", "opts": ["Công thức đầu cho phương sai, công thức sau cho độ lệch chuẩn", "Tương đương nhau: công thức đầu là định nghĩa gốc, công thức sau là dạng rút gọn", "Chỉ dùng được công thức thứ hai cho biến rời rạc", "Chỉ bằng nhau khi $E(X) = 0$"], "ans": 1, "exp": "Khai triển định nghĩa gốc $E[(X-\\mu)^2] = E(X^2 - 2\\mu X + \\mu^2)$ thu được ngay $E(X^2) - \\mu^2$.", "trap": true}, {"id": 186, "week": 7, "cat": "Tính tay", "q": "Một biến $X$ nhận hai giá trị $d+1$ và $d+3$, mỗi giá trị xác suất $1/2$. Kỳ vọng $E(X)$ và phương sai $\\operatorname{Var}(X)$ là?", "opts": ["$E(X) = d+2$ và $\\operatorname{Var}(X) = (d+2)^2$", "$E(X) = d+2$ và $\\operatorname{Var}(X) = 2$", "$E(X) = d+2$ và $\\operatorname{Var}(X) = 1$", "$E(X) = 1/(d+2)$ và $\\operatorname{Var}(X) = 1$"], "ans": 2, "exp": "$E(X) = \\frac{(d+1)+(d+3)}{2} = d+2$. Độ lệch quanh $d+2$ là $-1$ và $+1$, nên $\\operatorname{Var}(X) = (-1)^2(0,5) + 1^2(0,5) = 1$.", "trap": true}, {"id": 187, "week": 7, "cat": "Lý thuyết", "q": "So sánh phương sai của phân phối Siêu bội $(N, K, n)$ (đặt $p = K/N$) với phân phối Nhị thức $(n, p)$ khi $n > 1$.", "opts": ["Hai phân phối luôn có phương sai bằng nhau", "Siêu bội có phương sai bằng $np(1-p)\\frac{N-n}{N-1}$, nhỏ hơn Nhị thức", "Siêu bội có phương sai bằng $\\lambda = np$", "Siêu bội luôn có phương sai lớn hơn Nhị thức"], "ans": 1, "exp": "Rút không hoàn lại có hệ số hiệu chỉnh tổng thể hữu hạn $\\frac{N-n}{N-1} < 1$ nên độ phân tán nhỏ hơn rút có hoàn lại.", "trap": false}, {"id": 188, "week": 7, "cat": "Tính tay", "q": "Cho $X_1, ..., X_n$ i.i.d. có kỳ vọng $\\mu$ và độ lệch chuẩn $\\sigma$. Khi tăng cỡ mẫu $n$ lên gấp 4 lần (từ 25 lên 100), $SD(S_n)$ và $SD(\\bar{X}_n)$ đổi thế nào?", "opts": ["$SD(S_n)$ tăng gấp 2 lần, còn $SD(\\bar{X}_n)$ giảm còn một nửa", "Cả hai đều tăng gấp 2 lần", "$SD(S_n)$ không đổi, còn $SD(\\bar{X}_n)$ giảm một nửa", "$SD(S_n)$ tăng gấp 4 lần, còn $SD(\\bar{X}_n)$ giảm 4 lần"], "ans": 0, "exp": "Vì $SD(S_n) = \\sigma\\sqrt{n}$ và $SD(\\bar{X}_n) = \\sigma/\\sqrt{n}$, tăng $n$ gấp 4 làm $\\sqrt{n}$ tăng gấp 2.", "trap": false}, {"id": 189, "week": 7, "cat": "Lý thuyết", "q": "Trong chứng minh $\\operatorname{Var}(M_n) = \\operatorname{Var}\\!\\left(\\frac{1}{n}\\sum X_i\\right) = \\frac{\\sigma^2}{n}$, giả định ĐỘC LẬP được dùng ở đúng bước nào?", "opts": ["Bước lấy căn bậc hai tìm độ lệch chuẩn", "Bước tách phương sai của tổng thành tổng các phương sai", "Bước đưa hệ số $1/n$ ra ngoài thành $1/n^2$", "Bước tính kỳ vọng $E(M_n) = \\mu$"], "ans": 1, "exp": "Tính chất $\\operatorname{Var}(\\sum X_i) = \\sum \\operatorname{Var}(X_i)$ chỉ đúng khi các $X_i$ độc lập (còn kỳ vọng không cần độc lập).", "trap": true}, {"id": 190, "week": 7, "cat": "Tính tay", "q": "Mỗi phép đo có phương sai $\\sigma^2 = 1$. Dùng bất đẳng thức Chebyshev cho trung bình $n$ phép đo $M_n$, cận trên của $P(|M_n - \\mu| \\ge 0,5)$ theo $n$ là?", "opts": ["$2/n$", "$4/n$", "$4/n^2$", "$1/(4n)$"], "ans": 1, "exp": "Vì $\\operatorname{Var}(M_n) = 1/n$ và $\\epsilon = 1/2$, cận trên Chebyshev là $\\frac{1/n}{(1/2)^2} = \\frac{4}{n}$.", "trap": true}, {"id": 191, "week": 7, "cat": "Tính tay", "q": "Với cận trên Chebyshev $P(|M_n - \\mu| \\ge 0,5) \\le \\frac{4}{n}$, cần tối thiểu bao nhiêu phép đo $n$ để cận này không vượt quá $1/100$?", "opts": ["$n = 100$", "$n = 400$", "$n = 200$", "$n = 64$"], "ans": 1, "exp": "Giải bất phương trình $4/n \\le 1/100 \\iff n \\ge 400$.", "trap": false}, {"id": 192, "week": 7, "cat": "Phản biện", "q": "Sau 10 lần tung đồng xu cân đối liên tiếp đều ra sấp, theo Luật số lớn yếu (WLLN), điều gì đúng cho lần tung thứ 11?", "opts": ["Xác suất ra ngửa lần 11 lớn hơn 0,5 để bù lại", "Luật số lớn không áp dụng cho đồng xu", "Xác suất ra ngửa lần 11 vẫn đúng bằng 0,5", "Tỷ lệ mặt ngửa tích lũy bắt buộc tăng đều về 0,5"], "ans": 2, "exp": "Các lần tung độc lập nên lần 11 vẫn có xác suất ngửa 0,5; WLLN không bù trừ ngắn hạn và không hội tụ đơn điệu.", "trap": false}, {"id": 193, "week": 7, "cat": "Lý thuyết", "q": "Hai điều kiện để hàm $f(x)$ là hàm mật độ xác suất (PDF) hợp lệ của biến ngẫu nhiên liên tục là gì?", "opts": ["$f(x) \\ge 0$ với mọi $x$ và $\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1$", "$f(x)$ không giảm và tiến về 1", "$f(x) > 0$ trên mọi số thực", "$0 \\le f(x) \\le 1$ và $\\sum f(x) = 1$"], "ans": 0, "exp": "Lưu ý hàm mật độ PDF hoàn toàn có thể nhận giá trị lớn hơn 1 (vd: $f(x)=2$ trên $(0; 0,5)$) miễn là không âm và tổng diện tích bằng 1.", "trap": true}, {"id": 194, "week": 7, "cat": "Phản biện", "q": "Biến liên tục $X$ có mật độ $f(x) = x/2$ trên $[0, 2]$. Tại biên $x = 2$, giá trị $f(2) = 1$ có ý nghĩa gì?", "opts": ["Một nửa số quan sát nhận giá trị 2", "Đó chỉ là giá trị mật độ tại biên, còn $P(X = 2) = 0$", "Mọi quan sát của $X$ đều bằng 2", "Xác suất $X \\le 2$ bằng 1 nên $P(X=2) = 1$"], "ans": 1, "exp": "Với biến liên tục, $f(x)$ là chiều cao đường mật độ chứ không phải xác suất; xác suất tại mọi điểm đơn lẻ đều bằng 0.", "trap": true}, {"id": 195, "week": 7, "cat": "Tính tay", "q": "Cho hàm mật độ $f(x) = cx$ trên $[0, 2]$ và bằng 0 ngoài $[0, 2]$. Hằng số $c$ và hàm tích lũy $F(x)$ trên $[0, 2]$ là?", "opts": ["$c = 1/2$ và $F(x) = x^2/2$", "$c = 1/4$ và $F(x) = x^2/8$", "$c = 1$ và $F(x) = x^2/2$", "$c = 1/2$ và $F(x) = x^2/4$"], "ans": 3, "exp": "$\\int_0^2 cx\\,dx = 2c = 1 \\Rightarrow c = 1/2$. Khi $0 \\le x \\le 2$: $F(x) = \\int_0^x \\frac{t}{2}\\,dt = \\frac{x^2}{4}$.", "trap": false}, {"id": 196, "week": 7, "cat": "Tính tay", "q": "Với biến liên tục $X$ có $F(x) = x^2/4$ trên $[0, 2]$, trung vị $m$ của $X$ bằng bao nhiêu?", "opts": ["$m = 1$", "$m = \\sqrt{2}$", "$m = 4/3$", "$m = \\sqrt{3}$"], "ans": 1, "exp": "Trung vị là phân vị mức 0,5 nên giải $F(m) = 0,5 \\iff m^2/4 = 1/2 \\iff m = \\sqrt{2} \\approx 1,414$ (lớn hơn kỳ vọng $4/3$).", "trap": true}, {"id": 197, "week": 7, "cat": "Tính tay", "q": "Cho hàm tích lũy của biến liên tục $X$: $F(x) = x^2/9$ trên $[0, b]$ (bằng 0 khi $x<0$, bằng 1 khi $x>b$). Giá trị $b$ và hàm mật độ $f(x)$ trên $(0, b)$ là?", "opts": ["$b = 9$ và $f(x) = 2x/9$", "$b = 3$ và $f(x) = 2x/9$", "$b = 3$ và $f(x) = x^3/27$", "$b = 3$ và $f(x) = 1/3$"], "ans": 1, "exp": "Do $F$ liên tục tại $b$: $b^2/9 = 1 \\Rightarrow b = 3$. Lấy đạo hàm $f(x) = F'(x) = 2x/9$ trên $(0, 3)$.", "trap": false}, {"id": 198, "week": 7, "cat": "Tính tay", "q": "Dây chuyền A có thời gian xử lý $X_A \\sim U(8, 12)$. Xác suất $P(X_A > 11)$ và $P(X_A > 12)$ lần lượt là?", "opts": ["$0,25$ và $0,0228$", "$0,75$ và $0$", "$0,50$ và $0$", "$0,25$ và $0$"], "ans": 3, "exp": "Mật độ đều $1/(12-8) = 1/4$ trên $[8, 12]$: $P(X_A > 11) = (12-11)/4 = 0,25$; ngoài biên 12 mật độ bằng 0 nên $P(X_A > 12) = 0$.", "trap": false}, {"id": 199, "week": 7, "cat": "Tính tay", "q": "Dây chuyền B có $X_B \\sim \\mathcal{N}(10, 1^2)$. Biết $\\Phi(1) = 0,8413$. Xác suất $P(9 \\le X_B \\le 11)$ bằng bao nhiêu?", "opts": ["0,1587", "0,8413", "0,6826", "0,3174"], "ans": 2, "exp": "$P(9 \\le X_B \\le 11) = \\Phi(1) - \\Phi(-1) = \\Phi(1) - (1 - \\Phi(1)) = 2(0,8413) - 1 = 0,6826$.", "trap": true}, {"id": 200, "week": 7, "cat": "Lý thuyết", "q": "Với hàm phân phối tích lũy chuẩn tắc $\\Phi(z) = P(Z \\le z)$, vì sao ta biết ngay $\\Phi(-1) < 1/2 < \\Phi(2)$ mà không cần bảng tra?", "opts": ["Vì hình chuông chuẩn tắc đối xứng quanh 0 nên $\\Phi(0) = 1/2$ và $\\Phi(z)$ đồng biến", "Vì diện tích dưới đường cong chuẩn tắc bằng 2", "Vì $\\Phi(z)$ nhận giá trị âm khi $z < 0$", "Vì $\\Phi(z)$ đối xứng quanh $z = 1$"], "ans": 0, "exp": "Diện tích bên trái $z=0$ đúng bằng nửa hình chuông ($0,5$); $z = -1 < 0$ hụt diện tích ($<0,5$), còn $z = 2 > 0$ vượt quá ($>0,5$).", "trap": true}, {"id": 201, "week": 7, "cat": "Tính tay", "q": "Dung tích chai $X \\sim \\mathcal{N}(500, 2^2)$. Theo quy tắc thực nghiệm 68–95–99,7, xác suất một chai có dung tích vượt 504 ml xấp xỉ bao nhiêu?", "opts": ["5%", "16%", "2,5%", "0,15%"], "ans": 2, "exp": "504 ml = $\\mu + 2\\sigma$. Khoảng $[496, 504]$ chứa ~95%, nên hai đuôi cộng lại ~5%, riêng đuôi phải ($>504$) bằng một nửa là ~2,5%.", "trap": false}, {"id": 202, "week": 7, "cat": "Tính tay", "q": "Thời gian chờ $X \\sim \\text{Exp}(\\lambda)$ có thời gian chờ trung bình là 2 phút. Tham số tốc độ $\\lambda$ và xác suất phải chờ hơn 3 phút $P(X > 3)$ là?", "opts": ["$\\lambda = 2$ và $1 - e^{-6}$", "$\\lambda = 0,5$ và $e^{-1,5}$", "$\\lambda = 0,5$ và $1 - e^{-1,5}$", "$\\lambda = 2$ và $e^{-6}$"], "ans": 1, "exp": "Vì $E(X) = 1/\\lambda = 2 \\Rightarrow \\lambda = 0,5$ (mỗi phút). Đuôi phải phân phối mũ: $P(X > 3) = e^{-0,5 \\times 3} = e^{-1,5}$.", "trap": false}, {"id": 203, "week": 7, "cat": "Lý thuyết", "q": "So sánh hình dạng của phân phối Khi bình phương ($\\chi^2_\\nu$) và phân phối $t$ Student ($t_\\nu$). Nhận định nào đúng?", "opts": ["$t_\\nu$ chỉ nhận giá trị dương; $\\chi^2_\\nu$ nhận mọi số thực", "Khi $\\nu$ tăng, $t_\\nu$ có đuôi ngày càng dày hơn chuẩn tắc", "Cả hai đều đối xứng quanh 0", "$\\chi^2_\\nu$ nhận giá trị không âm và lệch phải; $t_\\nu$ đối xứng quanh 0 và đuôi dày hơn chuẩn tắc"], "ans": 3, "exp": "$\\chi^2_\\nu$ không âm, lệch phải; $t_\\nu$ đối xứng quanh 0, đuôi dày hơn $\\mathcal{N}(0,1)$ và tiến sát chuẩn tắc khi bậc tự do $\\nu$ tăng.", "trap": false}, {"id": 204, "week": 7, "cat": "Phản biện", "q": "So sánh vai trò của Định lý giới hạn trung tâm (CLT) và Bất đẳng thức Chebyshev đối với trung bình mẫu $M_n$.", "opts": ["CLT cho xấp xỉ xác suất sau chuẩn hóa khi $n$ đủ lớn; Chebyshev cho cận trên an toàn chỉ dựa vào phương sai", "Chebyshev yêu cầu phân phối gốc phải là chuẩn; CLT thì không", "CLT chỉ áp dụng khi $n = \\infty$, không dùng được cho $n = 64$", "Cả hai đều cho xác suất chính xác tuyệt đối"], "ans": 0, "exp": "Chebyshev không cần phân phối chuẩn nhưng chỉ cho cận trên bảo thủ; CLT cho phép xấp xỉ xác suất bằng $\\Phi(z)$ khi $n$ đủ lớn.", "trap": true}, {"id": 205, "week": 7, "cat": "Phản biện", "q": "Trong mô phỏng CLT lấy 5000 mẫu độc lập, mỗi mẫu gồm $n = 25$ lần rút từ hộp thẻ. Nếu tăng số lần lặp từ 5000 lên 50.000 (giữ nguyên $n = 25$), điều gì thay đổi?", "opts": ["Độ lệch chuẩn $SD(\\bar{X}_n)$ giảm mạnh", "Kỳ vọng của trung bình mẫu tăng lên 10 lần", "Histogram mô phỏng phân phối của $\\bar{X}_{25}$ mịn hơn, nhưng $SD(\\bar{X}_{25})$ không đổi", "Chất lượng xấp xỉ chuẩn tăng lên như khi tăng $n$"], "ans": 2, "exp": "Số lần lặp (5000) chỉ quyết định độ mịn của biểu đồ thực nghiệm; chỉ có tăng cỡ mẫu $n$ mới giảm $SD(\\bar{X}_n)$ và cải thiện xấp xỉ chuẩn.", "trap": true}, {"id": 206, "week": 7, "cat": "Tính tay", "q": "Một phép đo có $\\mu = d+2, \\sigma = 1$. Với $n = 64$, dùng CLT xấp xỉ $P\\!\\left(M_{64} \\le d + 2 + \\frac{d-4}{16}\\right)$ thu được kết quả dạng $\\Phi(z)$ nào?", "opts": ["$\\Phi\\!\\left(\\frac{d-4}{2}\\right)$", "$\\Phi\\!\\left(\\frac{d-4}{8}\\right)$", "$\\Phi(d-4)$", "$\\Phi\\!\\left(\\frac{d-4}{16}\\right)$"], "ans": 0, "exp": "Sai số chuẩn $SE = \\sigma/\\sqrt{n} = 1/8$. Chuẩn hóa: $z = \\frac{(d-4)/16}{1/8} = \\frac{d-4}{2}$, nên xác suất xấp xỉ $\\Phi((d-4)/2)$.", "trap": false}, {"id": 207, "week": 7, "cat": "Python", "q": "Trong `scipy.stats.norm.cdf(503, loc=500, scale=2)`, hai tham số `loc` và `scale` biểu diễn đại lượng nào?", "opts": ["Kỳ vọng $\\mu = 500$ và độ lệch chuẩn $\\sigma = 2$", "Kỳ vọng $\\mu = 500$ và phương sai $\\sigma^2 = 2$", "Cận dưới 500 và độ rộng khoảng 2", "Trung vị 500 và khoảng tứ phân vị 2"], "ans": 0, "exp": "Bẫy rất hay nhầm: trong `scipy.stats.norm`, `scale` luôn là ĐỘ LỆCH CHUẨN $\\sigma$, không phải phương sai $\\sigma^2$!", "trap": true}, {"id": 208, "week": 7, "cat": "Python", "q": "Để tìm mức dung tích $q_{0,95}$ sao cho $P(X \\le q_{0,95}) = 0,95$ với $X \\sim \\mathcal{N}(500, 2^2)$, ta gọi hàm nào trong `scipy.stats.norm`?", "opts": ["`norm.pdf(0.95, loc=500, scale=2)`", "`norm.cdf(0.95, loc=500, scale=2)`", "`norm.sf(0.95, loc=500, scale=2)`", "`norm.ppf(0.95, loc=500, scale=2)`"], "ans": 3, "exp": "`.ppf(p)` (percent point function) là hàm phân vị (hàm ngược của `.cdf()`), trả về ngưỡng $q_p$ ứng với xác suất tích lũy $p$.", "trap": true}, {"id": 209, "week": 7, "cat": "Python", "q": "Trong đoạn mã mô phỏng CLT từ phân phối mũ: `mau = rng.exponential(5, size=(5000, n))`. Tham số `5` truyền vào hàm này mang ý nghĩa gì?", "opts": ["Kỳ vọng $1/\\lambda = 5$ phút (tham số `scale`)", "Cỡ mẫu mỗi lần lặp bằng 5", "Phương sai $\\sigma^2 = 5$", "Tốc độ $\\lambda = 5$ mỗi phút"], "ans": 0, "exp": "Bẫy NumPy: `rng.exponential(scale)` nhận `scale = 1/lambda` (thời gian chờ trung bình = 5), KHÔNG phải tốc độ $\\lambda$!", "trap": true}, {"id": 210, "week": 7, "cat": "Python", "q": "Cho `v` là phương sai của một phép đo và `n` là số phép đo i.i.d. Biểu thức nào cho cận trên Chebyshev (không vượt 1) của $P(|M_n - \\mu| \\ge h)$?", "opts": ["`min(1, v / h**2)`", "`min(1, v / (n**2 * h**2))`", "`min(1, v / (n * h**2))`", "`min(1, v * h**2 / n)`"], "ans": 2, "exp": "Phương sai của $M_n$ là `v / n`, chia cho $h^2$ được `v / (n * h**2)`, bọc thêm `min(1, ...)` để không vượt quá 1.", "trap": true}];
+
+const WEEK_META = {
+  "1": "Tuần 1: Câu hỏi nghiên cứu, dữ liệu & khẳng định",
+  "2": "Tuần 2: Tóm tắt dữ liệu (tỷ lệ, trung tâm, phân tán)",
+  "3": "Tuần 3: Ngữ pháp đồ họa, điều kiện hóa & Simpson",
+  "4": "Tuần 4: Tương quan Pearson & Hồi quy tuyến tính",
+  "5": "Tuần 5: Biến cố, xác suất có điều kiện & Bayes",
+  "6": "Tuần 6: Biến ngẫu nhiên rời rạc & 5 phân phối",
+  "7": "Tuần 7: Kỳ vọng, phương sai, BNN liên tục & CLT"
+};
+const STORAGE_KEY = "uet_mat1052_progress_v2";
+
+let state = {
+  mode: "study",
+  count: 10,
+  cat: "ALL",
+  session: [],
+  idx: 0,
+  answers: {},
+  lastLauncher: null
+};
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toastEl");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+}
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { mastered: [], wrong: [], attempts: 0, correctAttempts: 0 };
+    const p = JSON.parse(raw);
+    return {
+      mastered: Array.isArray(p.mastered) ? p.mastered : [],
+      wrong: Array.isArray(p.wrong) ? p.wrong : [],
+      attempts: p.attempts || 0,
+      correctAttempts: p.correctAttempts || 0
+    };
+  } catch (e) {
+    return { mastered: [], wrong: [], attempts: 0, correctAttempts: 0 };
+  }
+}
+let progress = loadProgress();
+function saveProgress() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {}
+}
+
+function recordAnswer(qid, isRight) {
+  progress.attempts += 1;
+  if (isRight) {
+    progress.correctAttempts += 1;
+    if (!progress.mastered.includes(qid)) progress.mastered.push(qid);
+    progress.wrong = progress.wrong.filter(id => id !== qid);
+  } else {
+    if (!progress.wrong.includes(qid)) progress.wrong.push(qid);
+  }
+  saveProgress();
+}
+
+function formatText(str) {
+  const esc = str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  return esc.replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+
+function renderMathIn(el) {
+  if (window.renderMathInElement) {
+    renderMathInElement(el, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showView(name) {
+  ["viewHome", "viewQuiz", "viewResult"].forEach(id => {
+    document.getElementById(id).classList.toggle("hidden", id !== name);
+  });
+  if (name === "viewHome") renderHome();
+}
+
+function renderHome() {
+  document.getElementById("statTotal").textContent = QUESTIONS.length;
+  document.getElementById("statMastered").textContent = `${progress.mastered.length} / ${QUESTIONS.length}`;
+  document.getElementById("statWrong").textContent = progress.wrong.length;
+  document.getElementById("wrongBtnCount").textContent = progress.wrong.length;
+  document.getElementById("statAcc").textContent = progress.attempts
+    ? Math.round((progress.correctAttempts / progress.attempts) * 100) + "%"
+    : "—";
+  document.getElementById("btnStartMix").textContent = `🎲 Ôn tổng hợp (Random ${state.count} câu mọi tuần)`;
+
+  const grid = document.getElementById("weeksGrid");
+  grid.innerHTML = "";
+  for (let w = 1; w <= 7; w++) {
+    const wqs = QUESTIONS.filter(q => q.week === w);
+    const done = wqs.filter(q => progress.mastered.includes(q.id)).length;
+    const wrongW = wqs.filter(q => progress.wrong.includes(q.id)).length;
+    const pct = Math.round((done / wqs.length) * 100);
+    const card = document.createElement("div");
+    card.className = "week-card";
+    card.innerHTML = `
+      <div>
+        <div class="week-title">${WEEK_META[w]}</div>
+        <div class="week-sub" style="margin-top:6px;">
+          <span>Đã thuộc: <b>${done}/${wqs.length}</b></span>
+          <span style="color:${wrongW ? 'var(--red)' : 'var(--muted)'}">Sai: ${wrongW}</span>
+        </div>
+        <div class="progress-bar" style="margin-top:6px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+      </div>
+      <div class="week-actions">
+        <button class="primary" onclick="startWeek(${w}, state.count)">Random ${state.count} câu</button>
+        <button onclick="startWeek(${w}, 30)">Đủ 30 câu</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  }
+}
+
+function startSession(pool, maxCount, label, launcherFn) {
+  let filtered = state.cat === "ALL" ? pool : pool.filter(q => q.cat === state.cat);
+  if (filtered.length === 0) {
+    showToast("Không có câu hỏi nào khớp bộ lọc hiện tại. Hãy chọn lại dạng câu 'Tất cả'.");
+    return;
+  }
+  const picked = shuffle(filtered).slice(0, Math.min(maxCount, filtered.length));
+  state.session = picked;
+  state.idx = 0;
+  state.answers = {};
+  state.label = label;
+  state.lastLauncher = launcherFn;
+  showView("viewQuiz");
+  renderQuestion();
+}
+
+window.startWeek = function(w, count) {
+  const pool = QUESTIONS.filter(q => q.week === w);
+  startSession(pool, count, `Tuần ${w}`, () => window.startWeek(w, count));
+};
+
+function renderQuestion() {
+  const q = state.session[state.idx];
+  const total = state.session.length;
+  document.getElementById("qProgress").textContent = `Câu ${state.idx + 1} / ${total}`;
+  document.getElementById("qWeekBadge").textContent = `Tuần ${q.week}`;
+  document.getElementById("qCatBadge").textContent = q.cat;
+  document.getElementById("qModeLabel").textContent = state.mode === "study" ? "Học Active Recall" : "Thi thử";
+  document.getElementById("quizBar").style.width = `${((state.idx + 1) / total) * 100}%`;
+
+  const qText = document.getElementById("qText");
+  qText.innerHTML = formatText(q.q);
+
+  const optsEl = document.getElementById("qOptions");
+  optsEl.innerHTML = "";
+  const chosen = state.answers[q.id];
+  const locked = state.mode === "study" && chosen !== undefined;
+  const letters = ["A", "B", "C", "D"];
+
+  q.opts.forEach((txt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "opt";
+    btn.disabled = locked;
+    if (chosen !== undefined) {
+      if (state.mode === "exam") {
+        if (chosen === i) btn.classList.add("selected");
+      } else {
+        if (i === q.ans) btn.classList.add("correct");
+        else if (chosen === i && i !== q.ans) btn.classList.add("wrong");
+      }
+    }
+    btn.innerHTML = `<span class="key">${letters[i]}</span><span>${formatText(txt)}</span>`;
+    btn.onclick = () => selectOption(i);
+    optsEl.appendChild(btn);
+  });
+
+  const fb = document.getElementById("qFeedback");
+  if (state.mode === "study" && chosen !== undefined) {
+    const isRight = chosen === q.ans;
+    fb.className = "feedback " + (isRight ? "ok" : "no");
+    document.getElementById("fbStatus").textContent = isRight ? "✅ Chính xác!" : `❌ Chưa đúng — Đáp án đúng là ${letters[q.ans]}`;
+    document.getElementById("fbTrap").classList.toggle("hidden", !q.trap);
+    document.getElementById("fbExp").innerHTML = formatText(q.exp);
+  } else {
+    fb.className = "feedback hidden";
+  }
+
+  document.getElementById("btnPrev").disabled = state.idx === 0;
+  document.getElementById("btnNext").textContent = state.idx === total - 1
+    ? (state.mode === "exam" ? "Nộp bài & Chấm điểm ✓" : "Xem tổng kết ✓")
+    : "Câu tiếp theo →";
+
+  const answeredCount = Object.keys(state.answers).length;
+  if (state.mode === "study") {
+    const rightCount = state.session.filter(item => state.answers[item.id] === item.ans).length;
+    document.getElementById("qLiveScore").textContent = `Đúng: ${rightCount}/${answeredCount}`;
+  } else {
+    document.getElementById("qLiveScore").textContent = `Đã chọn: ${answeredCount}/${total}`;
+  }
+
+  renderMathIn(document.getElementById("viewQuiz"));
+}
+
+function selectOption(optIdx) {
+  const q = state.session[state.idx];
+  if (state.mode === "study" && state.answers[q.id] !== undefined) return;
+  state.answers[q.id] = optIdx;
+  if (state.mode === "study") {
+    recordAnswer(q.id, optIdx === q.ans);
+  }
+  renderQuestion();
+}
+
+function finishSession() {
+  if (state.mode === "exam") {
+    state.session.forEach(q => {
+      const chosen = state.answers[q.id];
+      if (chosen !== undefined) recordAnswer(q.id, chosen === q.ans);
+    });
+  }
+  const total = state.session.length;
+  let right = 0;
+  const list = document.getElementById("resList");
+  list.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  state.session.forEach((q, idx) => {
+    const chosen = state.answers[q.id];
+    const isRight = chosen === q.ans;
+    if (isRight) right++;
+    const div = document.createElement("div");
+    div.className = "summary-item " + (isRight ? "ok" : "no");
+    div.innerHTML = `
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;">
+        <b>Câu ${idx + 1} (Tuần ${q.week} • ${q.cat})</b>
+        <span>${isRight ? "✅ Đúng" : (chosen === undefined ? "⚪ Bỏ trống" : `❌ Chọn ${letters[chosen]} / Đúng ${letters[q.ans]}`)}</span>
+      </div>
+      <div style="margin-bottom:6px;">${formatText(q.q)}</div>
+      <div style="color:var(--muted);font-size:0.86rem;">
+        <b>Đáp án ${letters[q.ans]}:</b> ${formatText(q.opts[q.ans])}<br/>
+        <b>Giải thích:</b> ${formatText(q.exp)}
+      </div>
+    `;
+    list.appendChild(div);
+  });
+
+  document.getElementById("resTitle").textContent = `Tổng kết: ${state.label}`;
+  document.getElementById("resRight").textContent = right;
+  document.getElementById("resWrong").textContent = total - right;
+  document.getElementById("resPct").textContent = Math.round((right / total) * 100) + "%";
+  showView("viewResult");
+  renderMathIn(document.getElementById("viewResult"));
+}
+
+// Pill handlers
+document.querySelectorAll("#modePills .pill").forEach(el => {
+  el.onclick = () => {
+    document.querySelectorAll("#modePills .pill").forEach(p => p.classList.remove("active"));
+    el.classList.add("active");
+    state.mode = el.dataset.mode;
+  };
+});
+document.querySelectorAll("#countPills .pill").forEach(el => {
+  el.onclick = () => {
+    document.querySelectorAll("#countPills .pill").forEach(p => p.classList.remove("active"));
+    el.classList.add("active");
+    state.count = parseInt(el.dataset.count, 10);
+    renderHome();
+  };
+});
+document.querySelectorAll("#catPills .pill").forEach(el => {
+  el.onclick = () => {
+    document.querySelectorAll("#catPills .pill").forEach(p => p.classList.remove("active"));
+    el.classList.add("active");
+    state.cat = el.dataset.cat;
+  };
+});
+
+// Buttons
+document.getElementById("btnStartMix").onclick = () => {
+  startSession(QUESTIONS, state.count, `Tổng hợp Tuần 1–7`, () => document.getElementById("btnStartMix").click());
+};
+document.getElementById("btnStartWrong").onclick = () => {
+  const pool = QUESTIONS.filter(q => progress.wrong.includes(q.id));
+  if (!pool.length) { showToast("Tuyệt vời! Bạn chưa có câu nào trong sổ làm sai."); return; }
+  startSession(pool, state.count, "Luyện câu làm sai", () => document.getElementById("btnStartWrong").click());
+};
+document.getElementById("btnStartTraps").onclick = () => {
+  const pool = QUESTIONS.filter(q => q.trap);
+  startSession(pool, state.count, "Chuyên sâu câu bẫy", () => document.getElementById("btnStartTraps").click());
+};
+
+document.getElementById("btnBackHome").onclick = () => showView("viewHome");
+document.getElementById("btnResHome").onclick = () => showView("viewHome");
+document.getElementById("btnRetrySame").onclick = () => { if (state.lastLauncher) state.lastLauncher(); };
+document.getElementById("btnPrev").onclick = () => { if (state.idx > 0) { state.idx--; renderQuestion(); } };
+document.getElementById("btnNext").onclick = () => {
+  if (state.idx < state.session.length - 1) { state.idx++; renderQuestion(); }
+  else finishSession();
+};
+
+// Theme toggle
+document.getElementById("btnTheme").onclick = () => {
+  const html = document.documentElement;
+  const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  html.setAttribute("data-theme", next);
+  try { localStorage.setItem("uet_mat1052_theme", next); } catch (e) {}
+};
+try {
+  const savedTheme = localStorage.getItem("uet_mat1052_theme");
+  if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+} catch (e) {}
+
+// Export / Import JSON
+document.getElementById("btnExport").onclick = () => {
+  const blob = new Blob([JSON.stringify(progress, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "mat1052_progress.json";
+  a.click();
+  showToast("Đã tải xuống tệp sao lưu mat1052_progress.json");
+};
+document.getElementById("btnImport").onclick = () => document.getElementById("fileImport").click();
+document.getElementById("fileImport").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (Array.isArray(parsed.mastered) && Array.isArray(parsed.wrong)) {
+        progress = {
+          mastered: parsed.mastered,
+          wrong: parsed.wrong,
+          attempts: parsed.attempts || 0,
+          correctAttempts: parsed.correctAttempts || 0
+        };
+        saveProgress();
+        renderHome();
+        showToast("Đã khôi phục tiến độ thành công!");
+      } else showToast("File JSON không đúng định dạng tiến độ.");
+    } catch (err) { showToast("Không đọc được file JSON."); }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+};
+
+// Reset Modal
+document.getElementById("btnReset").onclick = () => {
+  document.getElementById("confirmModal").classList.remove("hidden");
+};
+document.getElementById("btnModalCancel").onclick = () => {
+  document.getElementById("confirmModal").classList.add("hidden");
+};
+document.getElementById("btnModalOk").onclick = () => {
+  progress = { mastered: [], wrong: [], attempts: 0, correctAttempts: 0 };
+  saveProgress();
+  renderHome();
+  document.getElementById("confirmModal").classList.add("hidden");
+  showToast("Đã xóa toàn bộ tiến độ làm bài.");
+};
+
+// Keyboard shortcuts
+document.addEventListener("keydown", (e) => {
+  if (document.getElementById("viewQuiz").classList.contains("hidden")) return;
+  if (["1","2","3","4"].includes(e.key)) selectOption(parseInt(e.key, 10) - 1);
+  else if (e.key === "Enter" || e.key === "ArrowRight") document.getElementById("btnNext").click();
+  else if (e.key === "ArrowLeft") document.getElementById("btnPrev").click();
+});
+
+window.addEventListener("DOMContentLoaded", () => {
+  renderHome();
+});
+</script>
+</body>
+</html>
